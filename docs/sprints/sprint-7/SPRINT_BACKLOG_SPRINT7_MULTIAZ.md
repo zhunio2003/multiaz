@@ -87,6 +87,12 @@ Opciones evaluadas en el Planning:
 | HU-03.1 | 14.5 h | — | — |
 | **Total** | **21.5 h** | **—** | **—** |
 
+### 3.5 Trabajo no planificado
+
+| ID | Descripción | Justificación | Horas est. | Horas reales |
+|----|-------------|---------------|------------|--------------|
+| (DT-011) | API Gateway: tras validar el JWT, tomar `sub` como identidad, descartar el `X-User-Id` del cliente y reenviar el del token. Verificar con un token de A y un `X-User-Id` de B que el Orchestrator recibe el id de A. Confirmar en docker-compose que el Orchestrator no es accesible sin pasar por el Gateway. | Descubierto al diseñar T-HU031.2: sin esto los CA4 y CA5 de HU-03.1 no se pueden cumplir | 3 h | — |
+
 ---
 
 ## 4. Plan de Verificación de Hardware
