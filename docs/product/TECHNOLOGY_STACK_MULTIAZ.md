@@ -27,7 +27,7 @@ El sistema MultIAZ adopta una **arquitectura poliglota**, donde cada lenguaje se
 | Lenguaje | Uso en el sistema | Justificación |
 |----------|-------------------|---------------|
 | Java | Microservicios core (lógica de negocio) | Estándar enterprise para microservicios. Spring Boot + Spring Cloud proporcionan un ecosistema maduro con seguridad, service discovery, configuración centralizada y gateway integrados. |
-| Python | Servicios de IA y entrenamiento | Ecosistema nativo de Machine Learning (TensorFlow, PyTorch, scikit-learn). FastAPI como framework moderno y de alto rendimiento para APIs. |
+| Python | Servicios de IA y entrenamiento | Ecosistema nativo de Machine Learning. Los modelos son de NLP ligeros con scikit-learn (TF-IDF + clasificadores clásicos), que corren y se reentrenan en CPU. FastAPI como framework moderno y de alto rendimiento para APIs. |
 | TypeScript | Aplicación web de administración | React con tipado estático para una SPA robusta y mantenible. |
 | Dart | Aplicación móvil | Flutter para desarrollo multiplataforma (Android e iOS) con rendimiento nativo y UI pulida. |
 
@@ -113,7 +113,7 @@ El sistema MultIAZ adopta una **arquitectura poliglota**, donde cada lenguaje se
 | Lenguaje y framework | Python — FastAPI |
 | Base de datos | MongoDB |
 
-**Justificación de lenguaje:** El servicio de entrenamiento interactúa directamente con librerías de Machine Learning (TensorFlow, PyTorch, scikit-learn) que son nativas de Python. Usar Java aquí obligaría a depender de wrappers o llamadas externas innecesarias.
+**Justificación de lenguaje:** El servicio de entrenamiento interactúa directamente con librerías de Machine Learning nativas de Python. Usa scikit-learn porque los modelos son de NLP ligeros: el reentrenamiento tarda segundos en CPU y no requiere GPU. Usar Java aquí obligaría a depender de wrappers o llamadas externas innecesarias.
 
 **Justificación de base de datos:** Las métricas de entrenamiento (accuracy, loss, precision, recall, F1-score por época) son datos variables y anidados que encajan naturalmente en documentos MongoDB. Cada entrenamiento puede generar métricas distintas según el modelo.
 
