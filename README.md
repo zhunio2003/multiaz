@@ -23,7 +23,7 @@
 
 <br/>
 
-> **MultIAZ** es una plataforma de microservicios para **registrar, servir y operar modelos de IA** detrás de un único punto de entrada. Cada modelo es un servicio independiente que cumple un contrato común, así que se puede agregar, activar o retirar un modelo sin tocar el resto del sistema.
+> **MultIAZ** es una plataforma de microservicios para **registrar, servir y operar modelos de IA** detrás de un único punto de entrada. Cada modelo es un servicio independiente que cumple un contrato común, así que se puede agregar, activar o retirar un modelo sin tocar el resto del sistema. Los modelos que opera son **modelos de NLP ligeros**: clasificadores de texto que corren en CPU.
 
 ---
 
@@ -55,6 +55,10 @@ MultIAZ es esa capa común:
 - **Configuración centralizada.** Cada servicio lee su configuración por entorno (dev, staging, prod) desde el Config Service.
 
 El valor del proyecto está en **la plataforma que opera los modelos**, no en un modelo en particular: cualquier servicio que cumpla el contrato común (`GET /health` y `POST /predict`, con respuesta `{ result, confidence }`) se puede conectar.
+
+### ¿Por qué modelos de NLP ligeros?
+
+Los servicios de IA son clasificadores de texto clásicos (por ejemplo, TF-IDF + regresión logística con scikit-learn), como el detector de noticias falsas. Pesan pocos MB, responden en milisegundos y **se reentrenan en segundos en CPU**. Eso permite recorrer el ciclo de vida completo que la plataforma ofrece (subir un dataset, reentrenar, comparar métricas, promover o volver atrás, servir en tiempo real o en batch) sin depender de GPUs.
 
 ---
 
@@ -99,7 +103,7 @@ El proyecto está en desarrollo activo. Esta tabla separa lo que ya funciona de 
 | Service Discovery (Eureka) y Config Service | ✅ Implementados |
 | Model Registry | ✅ Implementado |
 | Prediction Orchestrator | 🟡 En integración con los servicios de IA |
-| Servicios de IA conectables (FastAPI, contrato común) | 🟡 Contrato definido, en integración con el orquestador |
+| Servicios de IA de NLP ligeros (FastAPI + scikit-learn, contrato común) | 🟡 Contrato definido, en integración con el orquestador |
 | Docker Compose (servicios, bases de datos, RabbitMQ, MinIO, backups) | ✅ Implementado |
 | CI con GitHub Actions (backend y frontend) | ✅ Implementado |
 | Admin Web App (React + TypeScript) | 🟡 Login listo, dashboard en desarrollo |
