@@ -23,7 +23,7 @@
 
 <br/>
 
-> **MultIAZ** is a microservices platform to **register, serve and operate AI models** behind a single entry point. Each model is an independent service that follows a common contract, so a model can be added, enabled or retired without touching the rest of the system.
+> **MultIAZ** is a microservices platform to **register, serve and operate AI models** behind a single entry point. Each model is an independent service that follows a common contract, so a model can be added, enabled or retired without touching the rest of the system. The models it operates are **lightweight NLP models**: text classifiers that run on CPU.
 
 ---
 
@@ -55,6 +55,10 @@ MultIAZ is that common layer:
 - **Centralized configuration.** Each service reads its per-environment configuration (dev, staging, prod) from the Config Service.
 
 The value of the project lies in **the platform that operates the models**, not in any particular model: any service that follows the common contract (`GET /health` and `POST /predict`, responding with `{ result, confidence }`) can be plugged in.
+
+### Why lightweight NLP models?
+
+The AI services are classic text classifiers (for example, TF-IDF + logistic regression with scikit-learn), like the fake news detector. They weigh a few MB, respond in milliseconds and **retrain in seconds on CPU**. That makes it possible to walk through the full lifecycle the platform offers (upload a dataset, retrain, compare metrics, promote or roll back, serve in real time or in batch) without depending on GPUs.
 
 ---
 
@@ -99,7 +103,7 @@ The project is under active development. This table separates what already works
 | Service Discovery (Eureka) and Config Service | ✅ Implemented |
 | Model Registry | ✅ Implemented |
 | Prediction Orchestrator | 🟡 Being integrated with the AI services |
-| Pluggable AI services (FastAPI, common contract) | 🟡 Contract defined, being integrated with the orchestrator |
+| Lightweight NLP AI services (FastAPI + scikit-learn, common contract) | 🟡 Contract defined, being integrated with the orchestrator |
 | Docker Compose (services, databases, RabbitMQ, MinIO, backups) | ✅ Implemented |
 | CI with GitHub Actions (backend and frontend) | ✅ Implemented |
 | Admin Web App (React + TypeScript) | 🟡 Login done, dashboard in progress |
