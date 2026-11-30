@@ -21,7 +21,7 @@ Es una persona no técnica que necesita obtener una predicción puntual de maner
 - **Frecuencia de uso:** Esporádica, según necesidad.
 - **Expectativa:** Obtener una predicción clara, rápida y respaldada por datos históricos actualizados.
 
-**Ejemplo de referencia:** Marta quiere comprar un auto pero está abrumada de buscar información en todo internet, ya sea en redes sociales, sitios web o concesionarias, los cuales pueden estar desactualizados o presentar precios muy distintos entre fuentes, lo cual la lleva a confundirse más y no saber cuánto vale exactamente un auto. En cambio, al acceder a MultIAZ y colocar las características del auto, el sistema le entrega directamente una predicción del precio con datos actualizados y comprobados históricamente.
+**Ejemplo de referencia:** Marta recibe en sus redes una noticia alarmante y no sabe si creerla. Buscar la fuente original y contrastarla con otros medios le tomaría tiempo y probablemente terminaría más confundida. En cambio, al pegar el texto en MultIAZ, el sistema le indica en segundos si la noticia tiene rasgos de ser falsa y con qué nivel de confianza, a partir de miles de noticias verificadas.
 
 ### 2.2 Usuario Empresa
 
@@ -31,7 +31,7 @@ Es una organización que necesita estar en constante flujo de predicciones para 
 - **Frecuencia de uso:** Constante y automatizada.
 - **Expectativa:** Recibir predicciones detalladas con datos actualizados en tiempo real, junto con notificaciones automáticas de tendencias y recomendaciones proactivas.
 
-**Ejemplo de referencia:** La empresa Pichincha quiere estar en constante estudio de mercado en una función exacta: el tipo de pago de los clientes. Necesita visualizar incrementos y decrementos en los tipos de pago para determinar, en un momento puntual, si un tipo de pago (por ejemplo, transferencias) está creciendo, y así incrementar las instancias de ese microservicio para que las transferencias sean más veloces y no se presenten inconvenientes.
+**Ejemplo de referencia:** Una tienda en línea recibe cientos de reseñas y comentarios de clientes cada día. Necesita saber en todo momento si la opinión sobre un producto empieza a empeorar. MultIAZ clasifica en batch el sentimiento de los comentarios nuevos y le avisa cuando los negativos crecen, para que el equipo reaccione antes de que el problema escale.
 
 ### 2.3 Administrador del Sistema
 Es el equipo técnico responsable de gestionar y mantener la plataforma MultIAZ en funcionamiento. Su rol es operativo y de supervisión.
@@ -45,7 +45,7 @@ Es el equipo técnico responsable de gestionar y mantener la plataforma MultIAZ 
 ## 3. Necesidades
 
 ### 3.1 Necesidades del Usuario Persona
-Actualmente, cuando una persona necesita tomar una decisión basada en datos (como conocer el precio justo de un auto), se enfrenta a un proceso frustrante: debe buscar información dispersa en múltiples fuentes de internet, redes sociales, sitios web y establecimientos físicos. Esta información frecuentemente está desactualizada, es contradictoria entre fuentes y carece de respaldo objetivo, lo que genera confusión en lugar de claridad. No existe un punto único donde obtener una predicción confiable, rápida y basada en datos reales.
+Actualmente, cuando una persona necesita tomar una decisión basada en datos (como saber si una noticia que recibió es confiable), se enfrenta a un proceso frustrante: debe buscar información dispersa en múltiples fuentes de internet, redes sociales, sitios web y establecimientos físicos. Esta información frecuentemente está desactualizada, es contradictoria entre fuentes y carece de respaldo objetivo, lo que genera confusión en lugar de claridad. No existe un punto único donde obtener una predicción confiable, rápida y basada en datos reales.
 
 ### 3.2 Necesidades del Usuario Empresa
 Las empresas que requieren tomar decisiones basadas en predicciones actualmente dependen de largos y costosos estudios de datos históricos realizados de forma manual. Este proceso es lento, consume recursos significativos y no permite reaccionar con la agilidad que el entorno operativo exige. Carecen de una herramienta que les proporcione predicciones continuas, especializadas y en tiempo real para actuar de forma inmediata frente a cambios en sus métricas clave.
