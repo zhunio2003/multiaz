@@ -37,7 +37,7 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 | ID | Item | Tipo | Riesgo | Motivo |
 |----|------|------|--------|--------|
 | DT-001 | Fix HTTP 403 `POST /auth/login` | Deuda técnica | Alto | Bug de defaults de Spring Boot 4.x — causa raíz no identificada en Sprint 3 |
-| DT-001 | MailHog reemplaza Mailtrap en Docker | Deuda técnica | Bajo | Cambio de configuración conocido, sin lógica nueva |
+| DT-002 | MailHog reemplaza Mailtrap en Docker | Deuda técnica | Bajo | Cambio de configuración conocido, sin lógica nueva |
 | T-16.2.2 | Tests unitarios Auth Service en CI/CD | Tarea diferida | Medio | JUnit 5 + Mockito conocidos, integración con pipeline requiere atención |
 | T-15.2.5 | Backups PostgreSQL + MongoDB → MinIO | Tarea diferida | Bajo | Herramientas conocidas (`pg_dump`, `mongodump`), lógica de scripting simple |
 | TS-08.1 | Model Registry Service | Technical Story | Alto | MongoDB + `@Document` + `MongoRepository` nuevos en el proyecto |
@@ -66,7 +66,7 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 
 ---
 
-#### DT-001 — MailHog reemplaza Mailtrap en Docker
+#### DT-002 — MailHog reemplaza Mailtrap en Docker
 
 **Story Points:** 2  
 **Horas estimadas:** 3 h  
@@ -155,7 +155,7 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 | Orden | ID | Item | Justificación |
 |-------|----|------|---------------|
 | 1 | DT-001 | Fix HTTP 403 login | Bloquea HU-01.2 — el login no funciona. Resuelve la deuda técnica más crítica del sprint. |
-| 2 | DT-001 | MailHog en Docker | Bloquea HU-01.4 — el envío de email de recuperación no funciona. Independiente de DT-001. |
+| 2 | DT-002 | MailHog en Docker | Bloquea HU-01.4 — el envío de email de recuperación no funciona. Independiente de DT-001. |
 | 3 | T-16.2.2 | Tests Auth Service en CI/CD | Depende de DT-001 — los tests de login no pueden pasar con el bug activo. Se ejecuta con Auth Service funcional. |
 | 4 | T-15.2.5 | Backups automáticos | Independiente de las deudas técnicas. Se ejecuta después de cerrar la deuda para no fragmentar el contexto de trabajo. |
 | 5 | TS-08.1 | Model Registry Service | Prerequisito técnico de EP-08 y EP-02. Se ejecuta al final — es la única historia de construcción nueva del sprint. |
@@ -166,7 +166,7 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 
 | # | Acción comprometida | Cómo se verifica en este sprint |
 |---|---------------------|---------------------------------|
-| 1 | Validar conectividad Docker antes de comprometer servicios externos | DT-001: se valida puerto SMTP desde contenedor antes de configurar MailHog |
+| 1 | Validar conectividad Docker antes de comprometer servicios externos | DT-002: se valida puerto SMTP desde contenedor antes de configurar MailHog |
 | 2 | Checklist mental de entidades JPA antes de escribir | TS-08.1: aplicar el mismo checklist a `@Document` — snake_case en colección, camelCase en campos, Optional en repository |
 | 3 | Factor 1.5x en duración cuando >50% historias tienen riesgo alto | Aplicado: 16 SP comprometidos en 7 días con 2 items de riesgo alto |
 
