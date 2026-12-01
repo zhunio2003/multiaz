@@ -171,16 +171,16 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 **Horas estimadas:** 1.5 h  
 **Riesgo:** Bajo — decisión documentada, sin código.
 
-**Decisión de Planning (opción 3 del Sprint Review 6):** los servicios Python no se registran en Eureka. El Prediction Orchestrator los invoca por el `endpointUrl` almacenado en el Model Registry (MongoDB), que es el contrato model-agnostic del proyecto. Registrarlos en Eureka no aporta descubrimiento adicional y obliga a agregar una dependencia de terceros (`py-eureka-client`) o a mantener un cliente HTTP propio, ampliando la superficie de la cadena de suministro (criterio coherente con ADR-004). La decisión se formaliza en ADR-007.
+**Decisión de Planning (opción 3 del Sprint Review 6):** los servicios Python no se registran en Eureka. El Prediction Orchestrator los invoca por el `endpointUrl` almacenado en el Model Registry (MongoDB), que es el contrato model-agnostic del proyecto. Registrarlos en Eureka no aporta descubrimiento adicional y obliga a agregar una dependencia de terceros (`py-eureka-client`) o a mantener un cliente HTTP propio, ampliando la superficie de la cadena de suministro (criterio coherente con ADR-004). La decisión se formaliza en ADR-008.
 
 **Criterios de aceptación:**
-1. Existe `ADR-007` en formato Michael Nygard (cuerpo en español, encabezados en inglés) con contexto, alternativas evaluadas (registro manual vía API REST de Eureka, `py-eureka-client`, no registrar), decisión y consecuencias.
+1. Existe `ADR-008` en formato Michael Nygard (cuerpo en español, encabezados en inglés) con contexto, alternativas evaluadas (registro manual vía API REST de Eureka, `py-eureka-client`, no registrar), decisión y consecuencias.
 2. El criterio de aceptación 1 de TS-FN.1 («se registra como `fake-news-detector` en Eureka») queda enmendado formalmente, no ignorado.
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Horas reales | Estado |
 |----------|-------------------------|------------|--------------|--------|
-| T-DT008.1 | Redactar `ADR-007` siguiendo la plantilla de los ADR anteriores (numeración secuencial tras ADR-006), documentando contexto, las tres alternativas, la decisión y sus consecuencias (incluido qué se pierde: visibilidad de los servicios Python en el dashboard de Eureka y health-checking centralizado). | 1 h | 1.5 h | To Do |
-| T-DT008.2 | Registrar la enmienda del CA1 de TS-FN.1 en el Product Backlog y en las Adaptaciones del Sprint Review 7, referenciando ADR-007. | 0.5 h | 1.5 h | To Do |
+| T-DT008.1 | Redactar `ADR-008` siguiendo la plantilla de los ADR anteriores (numeración secuencial tras ADR-007), documentando contexto, las tres alternativas, la decisión y sus consecuencias (incluido qué se pierde: visibilidad de los servicios Python en el dashboard de Eureka y health-checking centralizado). | 1 h | 1.5 h | To Do |
+| T-DT008.2 | Registrar la enmienda del CA1 de TS-FN.1 en el Product Backlog y en las Adaptaciones del Sprint Review 7, referenciando ADR-008. | 0.5 h | 1.5 h | To Do |
 
 ---
 
@@ -249,7 +249,7 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 | Orden | ID | Item | Justificación |
 |-------|----|------|---------------|
 | 1 | DT-009 | Verificación de HU-02.2 | Cierra una historia comprometida hace un sprint y valida el entorno bajo uso real antes de construir encima. Confirma que las predicciones se persisten (HU-03.1 necesita filas que leer) y deja resuelta la configuración de URL por entorno, que HU-03.1 reutiliza. |
-| 2 | DT-008 | ADR-007 | Sin dependencias, 1.5 h. Se ejecuta tras DT-010 para liquidar la deuda sin ocupar el tramo de mayor riesgo. |
+| 2 | DT-008 | ADR-008 | Sin dependencias, 1.5 h. Se ejecuta tras DT-010 para liquidar la deuda sin ocupar el tramo de mayor riesgo. |
 | 3 | HU-03.1 | Historial de predicciones | Core del sprint. Orden interno por dependencia: T-HU031.1 → .2 → .3 (backend completo y probado) → .4 → .5 → .6 (Flutter) → .7 (verificación). El frontend no se inicia hasta que los endpoints respondan correctamente. |
 
 ---
