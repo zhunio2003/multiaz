@@ -70,7 +70,7 @@
 - Sprint 4 cierra formalmente **EP-01 Autenticación** — la épica más crítica del sistema queda completamente operativa después de arrastrar deuda técnica desde Sprint 3.
 - La reducción de velocidad (16 SP vs promedio histórico de 24.7 SP en sprints anteriores) fue una decisión de planificación consciente y correcta, no una señal de degradación de capacidad. El 100% de entrega lo confirma.
 - Los errores de Git repetidos (observación #2) son el patrón más preocupante del sprint — no por su impacto técnico sino porque indican que el hábito no se ha internalizado después de cuatro sprints. La acción de mejora #2 apunta directamente a consolidarlo.
-- Con EP-01 cerrada y Model Registry operativo, el sistema está listo para iniciar EP-02 (Predicciones) en Sprint 5 — el primer épica de negocio real del proyecto.
+- Con EP-01 cerrada y Model Registry operativo, el sistema está listo para iniciar EP-02 (Predicciones) en Sprint 5 — la primera épica de negocio real del proyecto.
 
 ---
 
