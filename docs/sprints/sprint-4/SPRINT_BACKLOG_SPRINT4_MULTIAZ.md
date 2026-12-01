@@ -60,9 +60,9 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-DT005.1 | Activar logging TRACE de Spring Security en el auth-service (`logging.level.org.springframework.security: TRACE`), levantar el stack y ejecutar `POST /auth/login` con Postman. Identificar la línea exacta del log que precede al 403 — buscar `denied`, `Failed to authorize` o `Checking authorization`. Documentar el hallazgo antes de tocar código. | 2 h | To Do |
-| T-DT005.2 | Con la causa raíz identificada, aplicar el fix correspondiente en `SecurityConfig` del auth-service. Verificar que `POST /auth/login` retorna HTTP 200 con JWT válido. Verificar que rutas protegidas siguen retornando HTTP 401 sin token. | 3 h | To Do |
-| T-DT005.3 | Remover el logging TRACE una vez resuelto el bug. Hacer commit del fix con mensaje descriptivo. Actualizar el estado de DT-001 como resuelto en la documentación. | 1 h | To Do |
+| T-DT005.1 | Activar logging TRACE de Spring Security en el auth-service (`logging.level.org.springframework.security: TRACE`), levantar el stack y ejecutar `POST /auth/login` con Postman. Identificar la línea exacta del log que precede al 403 — buscar `denied`, `Failed to authorize` o `Checking authorization`. Documentar el hallazgo antes de tocar código. | 2 h | Done |
+| T-DT005.2 | Con la causa raíz identificada, aplicar el fix correspondiente en `SecurityConfig` del auth-service. Verificar que `POST /auth/login` retorna HTTP 200 con JWT válido. Verificar que rutas protegidas siguen retornando HTTP 401 sin token. | 3 h | Done |
+| T-DT005.3 | Remover el logging TRACE una vez resuelto el bug. Hacer commit del fix con mensaje descriptivo. Actualizar el estado de DT-001 como resuelto en la documentación. | 1 h | Done |
 
 ---
 
@@ -74,9 +74,9 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-DT006.1 | Agregar el servicio `mailhog` al `docker-compose.yml` con la imagen `mailhog/mailhog`, exponiendo el puerto SMTP `1025` para el envío y el puerto `8025` para la interfaz web de inspección de emails. | 1 h | To Do |
-| T-DT006.2 | Actualizar la configuración de `JavaMailSender` en el `application-dev.yml` del auth-service en el Config Service: reemplazar las credenciales de Mailtrap por `host: mailhog`, `port: 1025`, sin usuario ni contraseña. | 1 h | To Do |
-| T-DT006.3 | Verificar el flujo completo: ejecutar `POST /auth/recover` con un email registrado y confirmar que el email llega a la interfaz web de MailHog en `http://localhost:8025`. | 1 h | To Do |
+| T-DT006.1 | Agregar el servicio `mailhog` al `docker-compose.yml` con la imagen `mailhog/mailhog`, exponiendo el puerto SMTP `1025` para el envío y el puerto `8025` para la interfaz web de inspección de emails. | 1 h | Done |
+| T-DT006.2 | Actualizar la configuración de `JavaMailSender` en el `application-dev.yml` del auth-service en el Config Service: reemplazar las credenciales de Mailtrap por `host: mailhog`, `port: 1025`, sin usuario ni contraseña. | 1 h | Done |
+| T-DT006.3 | Verificar el flujo completo: ejecutar `POST /auth/recover` con un email registrado y confirmar que el email llega a la interfaz web de MailHog en `http://localhost:8025`. | 1 h | Done |
 
 ---
 
@@ -92,9 +92,9 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-16.2.2.1 | Escribir tests unitarios para `JwtService`: verificar generación de access token con claims correctos, verificar extracción de username desde token, verificar detección de token expirado. Usar JUnit 5 + Mockito. | 3 h | To Do |
-| T-16.2.2.2 | Escribir tests unitarios para `AuthService`: verificar registro con email duplicado lanza excepción, verificar login con credenciales incorrectas lanza excepción, verificar que la contraseña se encripta antes de persistir. Mockear el repository con Mockito. | 3 h | To Do |
-| T-16.2.2.3 | Actualizar el workflow de GitHub Actions del auth-service para ejecutar `./mvnw test` como paso previo al build de la imagen Docker. Verificar que el pipeline falla correctamente si un test falla. | 2 h | To Do |
+| T-16.2.2.1 | Escribir tests unitarios para `JwtService`: verificar generación de access token con claims correctos, verificar extracción de username desde token, verificar detección de token expirado. Usar JUnit 5 + Mockito. | 3 h | Done |
+| T-16.2.2.2 | Escribir tests unitarios para `AuthService`: verificar registro con email duplicado lanza excepción, verificar login con credenciales incorrectas lanza excepción, verificar que la contraseña se encripta antes de persistir. Mockear el repository con Mockito. | 3 h | Done |
+| T-16.2.2.3 | Actualizar el workflow de GitHub Actions del auth-service para ejecutar `./mvnw test` como paso previo al build de la imagen Docker. Verificar que el pipeline falla correctamente si un test falla. | 2 h | Done |
 
 ---
 
@@ -110,9 +110,9 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-15.2.5.1 | Escribir script `backup-postgres.sh`: ejecutar `pg_dump` sobre `auth_db`, comprimir el resultado con `gzip`, nombrar el archivo con timestamp (`auth_db_YYYYMMDD_HHMMSS.sql.gz`) y subirlo al bucket `backups/postgres/` en MinIO usando el cliente `mc`. | 2 h | To Do |
-| T-15.2.5.2 | Escribir script `backup-mongo.sh`: ejecutar `mongodump` sobre las bases de datos de MongoDB, comprimir el resultado con `tar.gz`, nombrar el archivo con timestamp y subirlo al bucket `backups/mongo/` en MinIO usando el cliente `mc`. | 2 h | To Do |
-| T-15.2.5.3 | Agregar un servicio `backup-scheduler` al `docker-compose.yml` usando la imagen `alpine` con `cron` configurado para ejecutar ambos scripts automáticamente cada 24 horas. Verificar manualmente que ambos scripts ejecutan correctamente y los archivos aparecen en MinIO. | 2 h | To Do |
+| T-15.2.5.1 | Escribir script `backup-postgres.sh`: ejecutar `pg_dump` sobre `auth_db`, comprimir el resultado con `gzip`, nombrar el archivo con timestamp (`auth_db_YYYYMMDD_HHMMSS.sql.gz`) y subirlo al bucket `backups/postgres/` en MinIO usando el cliente `mc`. | 2 h | Done |
+| T-15.2.5.2 | Escribir script `backup-mongo.sh`: ejecutar `mongodump` sobre las bases de datos de MongoDB, comprimir el resultado con `tar.gz`, nombrar el archivo con timestamp y subirlo al bucket `backups/mongo/` en MinIO usando el cliente `mc`. | 2 h | Done |
+| T-15.2.5.3 | Agregar un servicio `backup-scheduler` al `docker-compose.yml` usando la imagen `alpine` con `cron` configurado para ejecutar ambos scripts automáticamente cada 24 horas. Verificar manualmente que ambos scripts ejecutan correctamente y los archivos aparecen en MinIO. | 2 h | Done |
 
 ---
 
@@ -128,12 +128,12 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-08.1.1 | Crear el proyecto Spring Boot del Model Registry Service en `backend/core/model-registry-service/` con las dependencias necesarias (`spring-boot-starter-web`, `spring-boot-starter-data-mongodb`, `spring-cloud-starter-netflix-eureka-client`, `spring-cloud-starter-config`, `spring-boot-starter-actuator`). Configurarlo para registrarse en Eureka y obtener su configuración desde el Config Service. | 4 h | To Do |
-| T-08.1.2 | Crear el `@Document` `AiModel` en MongoDB con los campos: `id`, `name`, `description`, `type`, `status` (ACTIVE/INACTIVE), `endpointUrl`, `inputSchema`, `outputSchema`, `version`, `createdAt`. Crear la base de datos `model_registry_db` en MongoDB y el `MongoRepository` correspondiente (`AiModelRepository`). | 5 h | To Do |
-| T-08.1.3 | Implementar `ModelService` con la lógica de negocio: `save(AiModel model)`, `findById(String id)`, `findAllByStatus(String status)`. Usar `@RequiredArgsConstructor` para inyección de dependencias. | 4 h | To Do |
-| T-08.1.4 | Implementar `ModelController` con los endpoints REST: `POST /models` para registrar un modelo nuevo, `GET /models?status=ACTIVE` para consultar modelos activos, `GET /models/{id}` para consultar un modelo por ID. Retornar HTTP 404 si el modelo no existe en `GET /models/{id}`. | 5 h | To Do |
-| T-08.1.5 | Agregar el servicio al `docker-compose.yml` con su Dockerfile multi-stage, configurar la conexión a MongoDB en el Config Service (`application-dev.yml`), y verificar que el servicio levanta, responde `UP` en `/actuator/health` y aparece registrado en Eureka. | 4 h | To Do |
-| T-08.1.6 | Escribir un test que inserte un documento `AiModel` directamente en MongoDB y verifique que `GET /models/{id}` retorna el documento correcto con todos sus campos. | 4 h | To Do |
+| T-08.1.1 | Crear el proyecto Spring Boot del Model Registry Service en `backend/core/model-registry-service/` con las dependencias necesarias (`spring-boot-starter-web`, `spring-boot-starter-data-mongodb`, `spring-cloud-starter-netflix-eureka-client`, `spring-cloud-starter-config`, `spring-boot-starter-actuator`). Configurarlo para registrarse en Eureka y obtener su configuración desde el Config Service. | 4 h | Done |
+| T-08.1.2 | Crear el `@Document` `AiModel` en MongoDB con los campos: `id`, `name`, `description`, `type`, `status` (ACTIVE/INACTIVE), `endpointUrl`, `inputSchema`, `outputSchema`, `version`, `createdAt`. Crear la base de datos `model_registry_db` en MongoDB y el `MongoRepository` correspondiente (`AiModelRepository`). | 5 h | Done |
+| T-08.1.3 | Implementar `ModelService` con la lógica de negocio: `save(AiModel model)`, `findById(String id)`, `findAllByStatus(String status)`. Usar `@RequiredArgsConstructor` para inyección de dependencias. | 4 h | Done |
+| T-08.1.4 | Implementar `ModelController` con los endpoints REST: `POST /models` para registrar un modelo nuevo, `GET /models?status=ACTIVE` para consultar modelos activos, `GET /models/{id}` para consultar un modelo por ID. Retornar HTTP 404 si el modelo no existe en `GET /models/{id}`. | 5 h | Done |
+| T-08.1.5 | Agregar el servicio al `docker-compose.yml` con su Dockerfile multi-stage, configurar la conexión a MongoDB en el Config Service (`application-dev.yml`), y verificar que el servicio levanta, responde `UP` en `/actuator/health` y aparece registrado en Eureka. | 4 h | Done |
+| T-08.1.6 | Escribir un test que inserte un documento `AiModel` directamente en MongoDB y verifique que `GET /models/{id}` retorna el documento correcto con todos sus campos. | 4 h | Done |
 
 ---
 
