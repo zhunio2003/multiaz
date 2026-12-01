@@ -21,7 +21,7 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 | Concepto | Valor |
 |----------|-------|
 | Items comprometidos | 5 |
-| Tareas totales | 16 |
+| Tareas totales | 18 |
 | Story Points comprometidos | 16 SP |
 | Horas estimadas totales | 49 h |
 | Duración del sprint | 1 semana (7 días) |

@@ -57,7 +57,7 @@
 |---------|-------|
 | Story Points comprometidos | 16 |
 | Story Points completados | 16 |
-| Tareas completadas | 16 / 16 |
+| Tareas completadas | 18 / 18 |
 | Tareas bloqueadas | 0 |
 | Duración real | 14 días |
 | Velocidad Sprint 4 | 16 SP |
