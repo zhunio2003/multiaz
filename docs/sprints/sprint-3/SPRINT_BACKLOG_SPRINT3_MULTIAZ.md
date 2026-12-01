@@ -21,7 +21,7 @@ Completar la fundación técnica del sistema con el API Gateway como punto de en
 | Concepto | Valor |
 |----------|-------|
 | Historias comprometidas | 5 |
-| Tareas totales | 27 |
+| Tareas totales | 19 |
 | Story Points comprometidos | 26 |
 | Horas estimadas totales | 38 h |
 | Duración del sprint | 1 semana (7 días) |
