@@ -44,10 +44,10 @@ Establecer la fundación frontend completa del sistema MultIAZ: inicialización 
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-17.1.1 | Crear el proyecto Flutter base en la ruta `frontend/mobile-app/` usando el comando oficial de Flutter CLI, verificando que la estructura inicial generada compila y ejecuta sin errores. | 2 h | To Do |
-| T-17.1.2 | Configurar el linter `flutter_lints` agregándolo como dependencia de desarrollo en `pubspec.yaml` y definiendo las reglas en `analysis_options.yaml`, verificando que se ejecuta sin errores ni warnings sobre el proyecto base. | 1 h | To Do |
-| T-17.1.3 | Configurar el framework de testing `flutter_test` verificando que está disponible en el proyecto y escribir un test de ejemplo que ejecute exitosamente con `flutter test`. | 1 h | To Do |
-| T-17.1.4 | Definir la estructura de carpetas por feature dentro de `lib/` siguiendo la convención de la industria: `screens/`, `widgets/`, `services/`, `models/` y `utils/`, con un archivo `.gitkeep` en cada carpeta vacía para que Git las rastree. | 2 h | To Do |
+| T-17.1.1 | Crear el proyecto Flutter base en la ruta `frontend/mobile-app/` usando el comando oficial de Flutter CLI, verificando que la estructura inicial generada compila y ejecuta sin errores. | 2 h | Done |
+| T-17.1.2 | Configurar el linter `flutter_lints` agregándolo como dependencia de desarrollo en `pubspec.yaml` y definiendo las reglas en `analysis_options.yaml`, verificando que se ejecuta sin errores ni warnings sobre el proyecto base. | 1 h | Done |
+| T-17.1.3 | Configurar el framework de testing `flutter_test` verificando que está disponible en el proyecto y escribir un test de ejemplo que ejecute exitosamente con `flutter test`. | 1 h | Done |
+| T-17.1.4 | Definir la estructura de carpetas por feature dentro de `lib/` siguiendo la convención de la industria: `screens/`, `widgets/`, `services/`, `models/` y `utils/`, con un archivo `.gitkeep` en cada carpeta vacía para que Git las rastree. | 2 h | Done |
 
 ---
 
@@ -58,12 +58,12 @@ Establecer la fundación frontend completa del sistema MultIAZ: inicialización 
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-17.2.1 | Definir la paleta de colores de MultIAZ: colores primario, secundario, acento, fondo, superficie, texto, éxito, error y advertencia con sus variantes para modo claro, documentados en `docs/guides/DESIGN_SYSTEM_MULTIAZ.md`. | 3 h | To Do |
-| T-17.2.2 | Definir la tipografía del sistema: familia tipográfica, tamaños para h1-h6, body, caption y button con sus pesos correspondientes, documentados en `docs/guides/DESIGN_SYSTEM_MULTIAZ.md`. | 1 h | To Do |
-| T-17.2.3 | Definir el spacing system: escala de espaciado consistente (4px, 8px, 12px, 16px, 24px, 32px, 48px) aplicable a márgenes, paddings y gaps, documentado en `docs/guides/DESIGN_SYSTEM_MULTIAZ.md`. | 1 h | To Do |
-| T-17.2.4 | Centralizar los tokens de diseño (colores, tipografía, spacing) en `ThemeData` de Flutter dentro de `lib/core/theme/`, sin hardcodear valores en los componentes. | 1 h | To Do |
-| T-17.2.5 | Implementar los componentes base reutilizables en Flutter dentro de `lib/core/widgets/`: botón primario, botón secundario, campo de texto (input), card y app bar personalizada, cada uno con sus variantes (habilitado/deshabilitado/loading, con/sin error). | 2 h | To Do |
-| T-17.2.6 | Implementar el layout de pantalla base en Flutter como widget reutilizable que todas las pantallas de Fase 2 usarán como estructura común. | 2 h | To Do |
+| T-17.2.1 | Definir la paleta de colores de MultIAZ: colores primario, secundario, acento, fondo, superficie, texto, éxito, error y advertencia con sus variantes para modo claro, documentados en `docs/guides/DESIGN_SYSTEM_MULTIAZ.md`. | 3 h | Done |
+| T-17.2.2 | Definir la tipografía del sistema: familia tipográfica, tamaños para h1-h6, body, caption y button con sus pesos correspondientes, documentados en `docs/guides/DESIGN_SYSTEM_MULTIAZ.md`. | 1 h | Done |
+| T-17.2.3 | Definir el spacing system: escala de espaciado consistente (4px, 8px, 12px, 16px, 24px, 32px, 48px) aplicable a márgenes, paddings y gaps, documentado en `docs/guides/DESIGN_SYSTEM_MULTIAZ.md`. | 1 h | Done |
+| T-17.2.4 | Centralizar los tokens de diseño (colores, tipografía, spacing) en `ThemeData` de Flutter dentro de `lib/core/theme/`, sin hardcodear valores en los componentes. | 1 h | Done |
+| T-17.2.5 | Implementar los componentes base reutilizables en Flutter dentro de `lib/core/widgets/`: botón primario, botón secundario, campo de texto (input), card y app bar personalizada, cada uno con sus variantes (habilitado/deshabilitado/loading, con/sin error). | 2 h | Done |
+| T-17.2.6 | Implementar el layout de pantalla base en Flutter como widget reutilizable que todas las pantallas de Fase 2 usarán como estructura común. | 2 h | Done |
 
 ---
 
@@ -74,11 +74,11 @@ Establecer la fundación frontend completa del sistema MultIAZ: inicialización 
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-17.3.1 | Agregar el paquete `dio` como dependencia en `pubspec.yaml` y crear el servicio HTTP centralizado en `lib/core/network/api_client.dart` configurado para dirigir todas las peticiones al API Gateway como punto de entrada único, con la URL base obtenida desde la configuración de la app. | 2 h | To Do |
-| T-17.3.2 | Configurar el interceptor de autenticación en `api_client.dart` para agregar automáticamente el token JWT en el header `Authorization` de cada petición autenticada. | 2 h | To Do |
-| T-17.3.3 | Implementar la lógica de renovación automática de token: si una petición recibe error 401, el interceptor intenta renovar el token usando el refresh token antes de reintentar la petición original. | 1 h | To Do |
-| T-17.3.4 | Implementar la redirección automática al login cuando el refresh token ha expirado o es inválido, desacoplada del interceptor mediante un callback o evento. | 1 h | To Do |
-| T-17.3.5 | Implementar el manejo centralizado de errores de red (timeout, sin conexión, errores 5xx) con mensajes claros al usuario sin exponer detalles técnicos. | 1 h | To Do |
+| T-17.3.1 | Agregar el paquete `dio` como dependencia en `pubspec.yaml` y crear el servicio HTTP centralizado en `lib/core/network/api_client.dart` configurado para dirigir todas las peticiones al API Gateway como punto de entrada único, con la URL base obtenida desde la configuración de la app. | 2 h | Done |
+| T-17.3.2 | Configurar el interceptor de autenticación en `api_client.dart` para agregar automáticamente el token JWT en el header `Authorization` de cada petición autenticada. | 2 h | Done |
+| T-17.3.3 | Implementar la lógica de renovación automática de token: si una petición recibe error 401, el interceptor intenta renovar el token usando el refresh token antes de reintentar la petición original. | 1 h | Done |
+| T-17.3.4 | Implementar la redirección automática al login cuando el refresh token ha expirado o es inválido, desacoplada del interceptor mediante un callback o evento. | 1 h | Done |
+| T-17.3.5 | Implementar el manejo centralizado de errores de red (timeout, sin conexión, errores 5xx) con mensajes claros al usuario sin exponer detalles técnicos. | 1 h | Done |
 
 ---
 
@@ -89,13 +89,13 @@ Establecer la fundación frontend completa del sistema MultIAZ: inicialización 
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-17.4.1 | Crear el proyecto React con TypeScript en la ruta `frontend/admin-web-app/` del monorepo usando Vite como bundler con el template oficial `react-ts`, verificando que compila y ejecuta sin errores. | 3 h | To Do |
-| T-17.4.2 | Configurar ESLint con las reglas recomendadas para React + TypeScript agregando los plugins `@typescript-eslint` y `eslint-plugin-react`, verificando que se ejecuta sin errores ni warnings sobre el proyecto base. | 1 h | To Do |
-| T-17.4.3 | Configurar Prettier definiendo las reglas en `.prettierrc` e integrándolo con ESLint mediante `eslint-config-prettier` para evitar conflictos entre ambas herramientas. | 1 h | To Do |
-| T-17.4.4 | Configurar Jest + React Testing Library e implementar un test de ejemplo que ejecute exitosamente con `npm test`. | 1 h | To Do |
-| T-17.4.5 | Definir la estructura de carpetas por feature dentro de `src/`: `pages/`, `components/`, `services/`, `models/` y `utils/`, con un archivo `.gitkeep` en cada carpeta vacía. | 2 h | To Do |
-| T-17.4.6 | Implementar los tokens de diseño de TS-17.2 como CSS variables en un archivo `src/core/theme/variables.css` siguiendo la documentación de `docs/guides/DESIGN_SYSTEM_MULTIAZ.md`. | 1 h | To Do |
-| T-17.4.7 | Implementar los componentes base reutilizables en React dentro de `src/core/components/`: botón primario, botón secundario, campo de texto, card, sidebar de navegación y layout de página base. | 1 h | To Do |
+| T-17.4.1 | Crear el proyecto React con TypeScript en la ruta `frontend/admin-web-app/` del monorepo usando Vite como bundler con el template oficial `react-ts`, verificando que compila y ejecuta sin errores. | 3 h | Done |
+| T-17.4.2 | Configurar ESLint con las reglas recomendadas para React + TypeScript agregando los plugins `@typescript-eslint` y `eslint-plugin-react`, verificando que se ejecuta sin errores ni warnings sobre el proyecto base. | 1 h | Done |
+| T-17.4.3 | Configurar Prettier definiendo las reglas en `.prettierrc` e integrándolo con ESLint mediante `eslint-config-prettier` para evitar conflictos entre ambas herramientas. | 1 h | Done |
+| T-17.4.4 | Configurar Jest + React Testing Library e implementar un test de ejemplo que ejecute exitosamente con `npm test`. | 1 h | Done |
+| T-17.4.5 | Definir la estructura de carpetas por feature dentro de `src/`: `pages/`, `components/`, `services/`, `models/` y `utils/`, con un archivo `.gitkeep` en cada carpeta vacía. | 2 h | Done |
+| T-17.4.6 | Implementar los tokens de diseño de TS-17.2 como CSS variables en un archivo `src/core/theme/variables.css` siguiendo la documentación de `docs/guides/DESIGN_SYSTEM_MULTIAZ.md`. | 1 h | Done |
+| T-17.4.7 | Implementar los componentes base reutilizables en React dentro de `src/core/components/`: botón primario, botón secundario, campo de texto, card, sidebar de navegación y layout de página base. | 1 h | Done |
 
 ---
 
@@ -106,11 +106,11 @@ Establecer la fundación frontend completa del sistema MultIAZ: inicialización 
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
-| T-17.5.1 | Agregar el paquete `axios` como dependencia en `package.json` y crear el servicio HTTP centralizado en `src/core/network/apiClient.ts` configurado para dirigir todas las peticiones al API Gateway como punto de entrada único, con la URL base obtenida desde variables de entorno del proyecto (`.env`). | 1 h | To Do |
-| T-17.5.2 | Configurar el interceptor de autenticación en `apiClient.ts` para agregar automáticamente el token JWT en el header `Authorization` de cada petición autenticada. | 1 h | To Do |
-| T-17.5.3 | Implementar la lógica de renovación automática de token: si una petición recibe error 401, el interceptor intenta renovar el token usando el refresh token antes de reintentar la petición original. | 1 h | To Do |
-| T-17.5.4 | Implementar la redirección automática al login cuando el refresh token ha expirado o es inválido, usando React Router para la navegación. | 1 h | To Do |
-| T-17.5.5 | Implementar el manejo centralizado de errores de red (timeout, sin conexión, errores 5xx) con mensajes claros al usuario sin exponer detalles técnicos. | 1 h | To Do |
+| T-17.5.1 | Agregar el paquete `axios` como dependencia en `package.json` y crear el servicio HTTP centralizado en `src/core/network/apiClient.ts` configurado para dirigir todas las peticiones al API Gateway como punto de entrada único, con la URL base obtenida desde variables de entorno del proyecto (`.env`). | 1 h | Done |
+| T-17.5.2 | Configurar el interceptor de autenticación en `apiClient.ts` para agregar automáticamente el token JWT en el header `Authorization` de cada petición autenticada. | 1 h | Done |
+| T-17.5.3 | Implementar la lógica de renovación automática de token: si una petición recibe error 401, el interceptor intenta renovar el token usando el refresh token antes de reintentar la petición original. | 1 h | Done |
+| T-17.5.4 | Implementar la redirección automática al login cuando el refresh token ha expirado o es inválido, usando React Router para la navegación. | 1 h | Done |
+| T-17.5.5 | Implementar el manejo centralizado de errores de red (timeout, sin conexión, errores 5xx) con mensajes claros al usuario sin exponer detalles técnicos. | 1 h | Done |
 
 ---
 
