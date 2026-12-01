@@ -43,7 +43,7 @@
 ---
 
 #### TS-02.1 — Prediction Orchestrator Service
-**Estado:**  Done  
+**Estado:** ✅ Done  
 **Story Points:** 13
 
 **Evidencia presentada:**
@@ -91,7 +91,7 @@
 ---
 
 #### HU-02.1 — Catálogo de Modelos de Predicción
-**Estado:**  Done  
+**Estado:** ✅ Done  
 **Story Points:** 4
 
 **Evidencia presentada:**
