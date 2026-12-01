@@ -23,13 +23,13 @@
 | Items comprometidos | 3 |
 | Tareas totales | 9 |
 | Story Points comprometidos | 12 SP |
-| Horas estimadas totales | 23 h |
+| Horas estimadas totales | 22 h |
 | Duración del sprint | 1 semana (7 días) |
 | Disponibilidad diaria | 5 h/día |
 | Capacidad real calculada | 35 h |
 | Velocidad promedio de referencia | 21.4 SP (promedio acumulado 5 sprints) |
 
-> **Nota de capacidad:** Se comprometieron 12 SP sobre una capacidad real de 35 h. El compromiso es conservador respecto al promedio histórico por dos razones justificadas: (1) FastAPI es tecnología nueva en el proyecto — no existe ningún AI Service implementado hasta este sprint; (2) el NLP pipeline (vectorización + entrenamiento + inferencia) introduce incertidumbre técnica real. Comprometer conservador y entregar completo es preferible a comprometer al promedio y dejar el flujo end-to-end incompleto. Los 12 h restantes de capacidad disponible (35 h − 23 h) actúan como buffer para absorber la incertidumbre técnica.
+> **Nota de capacidad:** Se comprometieron 12 SP sobre una capacidad real de 35 h. El compromiso es conservador respecto al promedio histórico por dos razones justificadas: (1) FastAPI es tecnología nueva en el proyecto — no existe ningún AI Service implementado hasta este sprint; (2) el NLP pipeline (vectorización + entrenamiento + inferencia) introduce incertidumbre técnica real. Comprometer conservador y entregar completo es preferible a comprometer al promedio y dejar el flujo end-to-end incompleto. Las 13 h restantes de capacidad disponible (35 h − 22 h) actúan como buffer para absorber la incertidumbre técnica.
 
 ---
 
@@ -122,7 +122,7 @@
 | DT-007 | Testcontainers para Model Registry | Deuda técnica | 1 | 2 h | 1 |
 | TS-FN.1 | Fake News AI Service | Technical Story | 8 | 15 h | 6 |
 | HU-02.2 | Realizar Predicción — Flutter | Historia de Usuario | 3 | 5 h | 2 |
-| **Total** | | | **12 SP** | **23 h** | **9** |
+| **Total** | | | **12 SP** | **22 h** | **9** |
 
 ---
 
@@ -152,7 +152,7 @@
 - El modelo de ML elegido (Logistic Regression + TF-IDF) es intencional — es el clasificador de texto más simple y eficiente para este caso. No se usa deep learning ni transformers: el objetivo es un modelo funcional, no el estado del arte.
 - Los archivos `.pkl` del modelo entrenado se incluyen en la imagen Docker — el entrenamiento se hace una vez localmente y los artefactos se copian al contenedor. No hay reentrenamiento en runtime.
 - La verificación end-to-end en dispositivo físico (T-HU022.2) es criterio de éxito del sprint — acción de mejora #3 de la Retro 5. Si el flujo no puede ejecutarse en el dispositivo, el sprint no se considera completo aunque todas las tareas individuales estén Done.
-- Velocidad de referencia: 21.4 SP promedio acumulado (5 sprints). Sprint 6 compromete 12 SP — conservador y justificado por tecnología nueva. Buffer de 12 h disponibles para absorber incertidumbre técnica del AI Service.
+- Velocidad de referencia: 21.4 SP promedio acumulado (5 sprints). Sprint 6 compromete 12 SP — conservador y justificado por tecnología nueva. Buffer de 13 h disponibles para absorber incertidumbre técnica del AI Service.
 
 ---
 
