@@ -249,8 +249,9 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 | Orden | ID | Item | Justificación |
 |-------|----|------|---------------|
 | 1 | DT-009 | Verificación de HU-02.2 | Cierra una historia comprometida hace un sprint y valida el entorno bajo uso real antes de construir encima. Confirma que las predicciones se persisten (HU-03.1 necesita filas que leer) y deja resuelta la configuración de URL por entorno, que HU-03.1 reutiliza. |
-| 2 | DT-008 | ADR-008 | Sin dependencias, 1.5 h. Se ejecuta tras DT-010 para liquidar la deuda sin ocupar el tramo de mayor riesgo. |
-| 3 | HU-03.1 | Historial de predicciones | Core del sprint. Orden interno por dependencia: T-HU031.1 → .2 → .3 (backend completo y probado) → .4 → .5 → .6 (Flutter) → .7 (verificación). El frontend no se inicia hasta que los endpoints respondan correctamente. |
+| 2 | DT-010 | Interpretación de `jwt.secret` | Trabajo no planificado: el gateway rechazaba con 401 todo token válido, lo que bloqueaba el CA2 de DT-009 y toda HU-03.1. No podía diferirse. |
+| 3 | DT-008 | ADR-008 | Sin dependencias, 1.5 h. Se ejecuta tras DT-010 para liquidar la deuda sin ocupar el tramo de mayor riesgo. |
+| 4 | HU-03.1 | Historial de predicciones | Core del sprint. Orden interno por dependencia: T-HU031.1 → .2 → .3 (backend completo y probado) → .4 → .5 → .6 (Flutter) → .7 (verificación). El frontend no se inicia hasta que los endpoints respondan correctamente. |
 
 ---
 
