@@ -212,7 +212,7 @@ El sistema cuenta ahora con:
 1. **Sprint Retrospective Sprint 3** — reflexión sobre el proceso y acciones de mejora.
 2. **Sprint Planning Sprint 4** — incluir obligatoriamente DT-001 y DT-002 como primeras tareas del sprint.
 3. **Resolver DT-001** — investigar y corregir HTTP 403 en `POST /auth/login` con Spring Boot 4.x Security defaults.
-4. **Resolver DT-001** — reemplazar Mailtrap por MailHog en Docker para habilitar envío SMTP local.
+4. **Resolver DT-002** — reemplazar Mailtrap por MailHog en Docker para habilitar envío SMTP local.
 5. **T-15.2.5 y T-16.2.2** — evaluar inclusión en Sprint 4 con Auth Service como base real.
 
 ---
