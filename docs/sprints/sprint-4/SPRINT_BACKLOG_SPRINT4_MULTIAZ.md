@@ -111,7 +111,7 @@ Resolver la deuda técnica acumulada del Sprint 3 (login bloqueado y SMTP en Doc
 | ID Tarea | Descripción de la Tarea | Horas Est. | Estado |
 |----------|-------------------------|------------|--------|
 | T-15.2.5.1 | Escribir script `backup-postgres.sh`: ejecutar `pg_dump` sobre `auth_db`, comprimir el resultado con `gzip`, nombrar el archivo con timestamp (`auth_db_YYYYMMDD_HHMMSS.sql.gz`) y subirlo al bucket `backups/postgres/` en MinIO usando el cliente `mc`. | 2 h | To Do |
-| T-15.2.5.2 | Escribir script `backup-mongo.sh`: ejecutar `mongodump` sobre la base de datos del auth-service, comprimir el resultado con `tar.gz`, nombrar el archivo con timestamp y subirlo al bucket `backups/mongo/` en MinIO usando el cliente `mc`. | 2 h | To Do |
+| T-15.2.5.2 | Escribir script `backup-mongo.sh`: ejecutar `mongodump` sobre las bases de datos de MongoDB, comprimir el resultado con `tar.gz`, nombrar el archivo con timestamp y subirlo al bucket `backups/mongo/` en MinIO usando el cliente `mc`. | 2 h | To Do |
 | T-15.2.5.3 | Agregar un servicio `backup-scheduler` al `docker-compose.yml` usando la imagen `alpine` con `cron` configurado para ejecutar ambos scripts automáticamente cada 24 horas. Verificar manualmente que ambos scripts ejecutan correctamente y los archivos aparecen en MinIO. | 2 h | To Do |
 
 ---
