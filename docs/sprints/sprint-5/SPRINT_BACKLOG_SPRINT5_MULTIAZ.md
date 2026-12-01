@@ -21,7 +21,7 @@
 | Concepto | Valor |
 |----------|-------|
 | Items comprometidos | 3 |
-| Tareas totales | 13 |
+| Tareas totales | 11 |
 | Story Points comprometidos | 18 SP |
 | Horas estimadas totales | 35 h |
 | Duración del sprint | 1 semana (7 días) |
