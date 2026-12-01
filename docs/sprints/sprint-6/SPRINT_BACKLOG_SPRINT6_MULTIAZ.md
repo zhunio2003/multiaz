@@ -140,7 +140,7 @@
 
 | # | Acción comprometida | Resultado |
 |---|---------------------|-----------|
-| 1 | Registrar trabajo adicional en Sprint Backlog antes de ejecutarlo | ✅ Cumplido — no hubo trabajo no planificado sin registrar durante Sprint 5 más allá de la mejora de UI ya documentada en la Retrospectiva. |
+| 1 | Registrar trabajo adicional en Sprint Backlog antes de ejecutarlo | Se verifica al cierre del Sprint 6 — el trabajo adicional que surja se registra en este Sprint Backlog antes de ejecutarlo. |
 | 2 | DT-007 entra obligatoriamente al Sprint 6 en posición 1 | ✅ Aplicado — DT-007 es el primer item en el orden de ejecución de este sprint. |
 | 3 | Flujo completo ejecutado en dispositivo físico con screenshots al cierre del sprint | Se verifica al cierre del Sprint 6 — tarea T-HU022.2 documenta este criterio. |
 
