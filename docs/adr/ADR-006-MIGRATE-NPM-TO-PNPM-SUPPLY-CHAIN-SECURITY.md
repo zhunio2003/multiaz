@@ -326,3 +326,4 @@ Cada incorporación a esta lista debe ser **revisada y justificada** antes de ag
 ## Changelog
 
 - **2026-05-16** — Creación del ADR (Sprint 4). Adopción de pnpm como gestor oficial del monorepo y política de seguridad reforzada en `.npmrc`.
+- **2026-05-18** — Con pnpm 11, la configuración de seguridad (salvo la autenticación) se migró de `.npmrc` a `frontend/admin-web-app/pnpm-workspace.yaml`. El archivo `.npmrc` ya no existe en el repositorio; la política vigente es la de `pnpm-workspace.yaml`.
