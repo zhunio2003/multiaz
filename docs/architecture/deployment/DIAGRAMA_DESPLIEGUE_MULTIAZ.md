@@ -189,7 +189,7 @@ Un contenedor puede pertenecer a **múltiples redes** simultáneamente cuando ne
 | redis | Caché compartida consumida por servicios que requieren respuestas rápidas. |
 | minio | Object Storage consumido por servicios que gestionan archivos pesados. |
 | auth-service | Persiste usuarios, roles y sesiones en PostgreSQL. |
-| model-registry | Persiste metadata de modelos y versiones en PostgreSQL. |
+| model-registry | Persiste metadata de modelos y versiones en MongoDB. |
 | prediction-storage | Persiste predicciones en PostgreSQL, detalles expandidos en MongoDB y consulta caché en Redis. |
 | scheduler-service | Persiste configuración de jobs y ejecuciones en PostgreSQL. |
 | dataset-management | Persiste metadata en PostgreSQL y almacena archivos en MinIO. |
