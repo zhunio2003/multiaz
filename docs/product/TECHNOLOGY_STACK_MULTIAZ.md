@@ -54,9 +54,9 @@ El sistema MultIAZ adopta una **arquitectura poliglota**, donde cada lenguaje se
 | Aspecto | Tecnología |
 |---------|------------|
 | Lenguaje y framework | Java — Spring Boot |
-| Base de datos | PostgreSQL |
+| Base de datos | MongoDB |
 
-**Justificación de base de datos:** Almacena metadata de modelos, versiones, esquemas de inputs/outputs. Son datos estructurados con relaciones claras (modelo tiene versiones, cada versión tiene esquemas). Requiere consistencia fuerte.
+**Justificación de base de datos:** Almacena metadata de modelos, versiones y esquemas de inputs/outputs. Los esquemas cambian de forma de un modelo a otro, y un documento flexible guarda cada uno tal cual, sin tablas extra por modelo. Se implementó con MongoDB en el Sprint 4 (TS-08.1).
 
 ---
 
