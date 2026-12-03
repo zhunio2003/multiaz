@@ -16,6 +16,10 @@ import { AuthProvider } from './features/auth/AuthProvider.tsx';
  *
  * StrictMode: solo en desarrollo, ejecuta ciertas cosas DOS veces
  * a propósito para detectar bugs. En producción no hace nada.
+ * 
+ * AuthProvider envuelve a TODA la app: así cualquier componente
+ * (el router, el login, el sidebar...) puede usar useAuth().
+ *
 */
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
