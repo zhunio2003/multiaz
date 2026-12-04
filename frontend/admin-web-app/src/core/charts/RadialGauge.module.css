@@ -1,0 +1,58 @@
+/*
+ * display: grid + grid-area: 1 / 1 en los hijos → TODOS los hijos
+ * ocupan la misma celda, uno encima del otro. Así ponemos el texto
+ * exactamente sobre el centro del SVG sin position: absolute.
+ */
+.gauge {
+  display: grid;
+  place-items: center;
+}
+
+.gauge > * {
+  grid-area: 1 / 1;
+}
+
+/* Sin esto, el brillo (drop-shadow) del arco se corta en el borde del SVG
+   y se nota un "cuadro" alrededor del medidor */
+.gauge svg {
+  overflow: visible;
+}
+
+.track {
+  fill: none;
+  stroke: color-mix(in srgb, white 8%, transparent);
+  stroke-linecap: round;
+}
+
+.value {
+  fill: none;
+  stroke-linecap: round;
+  /* Brillo: una sombra del mismo color que sigue la forma del arco */
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-primary) 60%, transparent));
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.number {
+  font-size: 34px;
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.number small {
+  margin-left: 2px;
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-on-surface);
+}
+
+.caption {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
