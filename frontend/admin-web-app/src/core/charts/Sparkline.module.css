@@ -1,0 +1,47 @@
+.sparkline {
+  display: block;
+  width: 100%;
+  height: 32px;
+  overflow: visible;
+  /*
+   * Aparece de izquierda a derecha con un "barrido":
+   * clip-path: inset(arriba derecha abajo izquierda) recorta el elemento.
+   * Empieza recortado 100% por la derecha (invisible) y termina en 0.
+   *
+   * ¿Por qué no el truco de stroke-dashoffset como en AreaChart?
+   * Porque aquí usamos vector-effect: non-scaling-stroke, y esa
+   * propiedad CHOCA con pathLength: la línea se dibujaba cortada.
+   */
+  animation: sweep 1100ms var(--easing-standard) 300ms both;
+}
+
+/* El color se elige por data-trend; el SVG usa currentColor */
+.sparkline[data-trend='up'] {
+  color: var(--color-success);
+}
+
+.sparkline[data-trend='down'] {
+  color: var(--color-error);
+}
+
+.sparkline[data-trend='neutral'] {
+  color: var(--color-text-muted);
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  /* Como el SVG se estira, sin esto la línea se vería gruesa/deformada */
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
