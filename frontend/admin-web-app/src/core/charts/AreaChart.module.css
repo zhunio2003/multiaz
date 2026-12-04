@@ -1,0 +1,138 @@
+/* ============================================================
+ *  Estilos de la gráfica de área
+ *  En SVG: stroke = color de línea, fill = relleno.
+ * ============================================================ */
+
+.wrapper {
+  position: relative; /* el tooltip (absolute) se ubica respecto a esto */
+  width: 100%;
+}
+
+.svg {
+  display: block;
+  overflow: visible; /* que el halo del punto no se corte en los bordes */
+  cursor: crosshair;
+  border-radius: var(--radius-md);
+}
+
+.svg:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.grid {
+  stroke: color-mix(in srgb, white 6%, transparent);
+  stroke-dasharray: 3 6; /* líneas guía punteadas: más discretas */
+}
+
+/* dominant-baseline: centra el texto verticalmente respecto a su "y" */
+.axisY {
+  fill: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  text-anchor: end; /* alineado a la derecha, pegado al gráfico */
+  dominant-baseline: middle;
+}
+
+.axisX {
+  fill: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  text-anchor: middle;
+}
+
+.area {
+  animation: fadeIn 900ms var(--easing-standard) 200ms both;
+}
+
+/* La línea principal se "dibuja" (truco pathLength=1 + dashoffset) */
+.line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1200ms var(--easing-standard) forwards;
+}
+
+.secondary {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 6; /* punteada: se distingue de la principal sin depender del color */
+  opacity: 0.9;
+  animation: fadeIn 900ms var(--easing-standard) 500ms both;
+}
+
+.crosshair {
+  stroke: color-mix(in srgb, white 35%, transparent);
+  stroke-dasharray: 4 4;
+}
+
+.halo {
+  fill: color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.dot {
+  fill: var(--color-on-background);
+  stroke: var(--color-primary);
+  stroke-width: 3;
+}
+
+/* pointer-events: none → el tooltip no "roba" el mouse a la gráfica */
+.liveRegion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tooltip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 1px solid color-mix(in srgb, white 12%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, #1a1a1a 88%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.8);
+  white-space: nowrap;
+}
+
+.tooltipLabel {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.tooltipValue {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  /* tabular-nums: todos los dígitos miden lo mismo → el número no "baila" al cambiar */
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipMeta {
+  color: var(--color-primary);
+  font-size: var(--font-size-caption);
+}
+
+.tooltipSecondary {
+  margin-top: var(--spacing-1);
+  padding-top: var(--spacing-2);
+  border-top: 1px solid color-mix(in srgb, white 10%, transparent);
+  color: var(--color-on-surface);
+  font-size: var(--font-size-caption);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
