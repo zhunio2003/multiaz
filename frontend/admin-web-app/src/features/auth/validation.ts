@@ -28,7 +28,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validateEmail(email: string): string | undefined {
 
     if (email.trim() === '') return "Ingresa tu email";
-    if (EMAIL_PATTERN.test(email.trim())) return "Ese email no tiene un formato válido."
+    if (!EMAIL_PATTERN.test(email.trim())) return "Ese email no tiene un formato válido."
     return undefined; 
 
 }
