@@ -16,7 +16,7 @@
 */
 
 import { createBrowserRouter, RouterProvider } from "react-router";
-import { NotFoundPage, RouteErrorPage } from "./core/pages/NotFoundPage.module";
+import { NotFoundPage, RouteErrorPage } from "./core/pages/NotFoundPage";
 import { LoginPage } from "./features/auth/pages/LoginPage";
 
 const router  = createBrowserRouter([
