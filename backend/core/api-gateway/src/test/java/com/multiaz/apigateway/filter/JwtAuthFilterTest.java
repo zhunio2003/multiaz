@@ -185,6 +185,23 @@ class JwtAuthFilterTest {
 
     }
 
+    @Test
+    void shouldRejectValidTokenWithoutAuthorization() throws IOException, ServletException {
+
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/predictions");
+
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        MockFilterChain chain = new MockFilterChain();
+
+        jwtAuthFilter.doFilter(request, response, chain);
+
+
+        assertEquals(401, response.getStatus());
+        assertNull(chain.getRequest());
+
+    }
+
     // Simula el comportamiento de JwtService del servicio AUTH-SERVICE     
     private String signTokenWith(String secret) {
 
