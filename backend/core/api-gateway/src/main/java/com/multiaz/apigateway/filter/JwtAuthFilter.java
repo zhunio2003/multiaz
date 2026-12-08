@@ -18,6 +18,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 import jakarta.servlet.http.HttpServletResponse;
 
 @Component
@@ -35,6 +36,8 @@ public class JwtAuthFilter implements Filter{
         "/actuator/health",
         "/auth/reset-password"
     );
+
+    private static final String USER_ID_HEADER = "X-User-Id";
 
 
     @Override
@@ -58,16 +61,22 @@ public class JwtAuthFilter implements Filter{
 
         String token = authHeader.substring(7);
 
+        String userId;
+
         try {
-            Jwts.parser()
+            userId = Jwts.parser()
                 .verifyWith(getSecretKey())
                 .build()
-                .parseSignedClaims(token);
-            chain.doFilter(request, response);
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+
         } catch (Exception e) {
             res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
         }
 
+        chain.doFilter(new UserIdHeaderRequest(req, userId), response);
 
     }
 
@@ -75,4 +84,25 @@ public class JwtAuthFilter implements Filter{
         return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
     }
 
+
+    static class UserIdHeaderRequest extends HttpServletRequestWrapper {
+        
+        private final String userId;
+
+        public UserIdHeaderRequest(HttpServletRequest request, String userId) {
+            super(request);
+            this.userId = userId;
+        }
+
+        @Override
+        public String getHeader(String name) {
+            if (USER_ID_HEADER.equalsIgnoreCase(name)) {
+                return userId;
+            }
+            return super.getHeader(name);
+
+        }
+
+    }
+  
 }

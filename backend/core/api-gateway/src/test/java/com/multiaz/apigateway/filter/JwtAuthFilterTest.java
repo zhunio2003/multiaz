@@ -20,6 +20,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 
 class JwtAuthFilterTest {
 
@@ -72,6 +73,28 @@ class JwtAuthFilterTest {
         assertNull(chain.getRequest());
     }
 
+    @Test 
+    void shouldReplaceClientUserIdWithTokenSubject() throws IOException, ServletException {
+
+        String token = signTokenWith(TEST_JWT_SECRET);
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/predictions");
+        
+        request.addHeader("Authorization", "Bearer " + token);
+        request.addHeader("x-user-id", "id-other-user");
+
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        MockFilterChain chain = new MockFilterChain();
+
+        jwtAuthFilter.doFilter(request, response, chain);
+
+        HttpServletRequest forwarded = (HttpServletRequest) chain.getRequest();
+
+        assertEquals(200, response.getStatus());
+        assertNotNull(chain.getRequest());
+        assertEquals("id-user", forwarded.getHeader("X-User-Id"));
+
+    }
 
     // Simula el comportamiento de JwtService del servicio AUTH-SERVICE     
     private String signTokenWith(String secret) {
@@ -85,5 +108,6 @@ class JwtAuthFilterTest {
             .compact();
         
     }
+
 
 }
