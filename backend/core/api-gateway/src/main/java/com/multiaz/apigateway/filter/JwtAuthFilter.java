@@ -78,6 +78,11 @@ public class JwtAuthFilter implements Filter{
             return;
         }
 
+        if (userId == null || userId.isBlank()) {
+            res.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+            return;
+        }
+
         chain.doFilter(new UserIdHeaderRequest(req, userId), response);
 
     }

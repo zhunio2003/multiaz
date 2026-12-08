@@ -166,6 +166,25 @@ class JwtAuthFilterTest {
 
     }
 
+    @Test
+    void shouldRejectValidTokenWithoutSubject() throws IOException, ServletException{
+
+        String token = signTokenWithoutSub(TEST_JWT_SECRET);
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/predictions");
+
+        request.addHeader("Authorization", "Bearer " + token);
+
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        MockFilterChain chain = new MockFilterChain();
+
+        jwtAuthFilter.doFilter(request, response, chain);
+
+        assertEquals(401, response.getStatus());
+        assertNull(chain.getRequest());
+
+    }
+
     // Simula el comportamiento de JwtService del servicio AUTH-SERVICE     
     private String signTokenWith(String secret) {
 
@@ -173,6 +192,17 @@ class JwtAuthFilterTest {
 
         return Jwts.builder()
             .subject("id-user")
+            .expiration(new Date(new Date().getTime() + 100000))
+            .signWith(secretKey)
+            .compact();
+        
+    }
+
+    private String signTokenWithoutSub(String secret) {
+
+        SecretKey secretKey =  Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
+
+        return Jwts.builder()
             .expiration(new Date(new Date().getTime() + 100000))
             .signWith(secretKey)
             .compact();
