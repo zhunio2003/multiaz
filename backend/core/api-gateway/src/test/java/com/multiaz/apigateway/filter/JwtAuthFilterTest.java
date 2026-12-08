@@ -5,7 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.Date;
+import java.util.List;
 
 import javax.crypto.SecretKey;
 
@@ -93,6 +95,29 @@ class JwtAuthFilterTest {
         assertEquals(200, response.getStatus());
         assertNotNull(chain.getRequest());
         assertEquals("id-user", forwarded.getHeader("X-User-Id"));
+
+    }
+
+    @Test 
+    void shouldReplaceClientUserIdInAllHeaderValues() throws IOException, ServletException {
+
+        String token = signTokenWith(TEST_JWT_SECRET);
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/predictions");
+
+        request.addHeader("Authorization", "Bearer " + token);
+        request.addHeader("x-user-id", "id-other-user");
+
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        MockFilterChain chain = new MockFilterChain();
+
+        jwtAuthFilter.doFilter(request, response, chain);
+        
+        HttpServletRequest forwarded = (HttpServletRequest) chain.getRequest();
+
+        assertEquals(200, response.getStatus());
+        assertNotNull(chain.getRequest());
+        assertEquals(List.of("id-user"), Collections.list(forwarded.getHeaders("X-User-Id")));
 
     }
 

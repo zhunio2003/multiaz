@@ -1,6 +1,8 @@
 package com.multiaz.apigateway.filter;
 
 import java.io.IOException;
+import java.util.Collections;
+import java.util.Enumeration;
 import java.util.List;
 
 import javax.crypto.SecretKey;
@@ -101,6 +103,14 @@ public class JwtAuthFilter implements Filter{
             }
             return super.getHeader(name);
 
+        }
+
+        @Override
+        public Enumeration<String> getHeaders(String name) {
+            if (USER_ID_HEADER.equalsIgnoreCase(name)) {
+                return Collections.enumeration(List.of(userId));
+            }
+            return super.getHeaders(name);
         }
 
     }
