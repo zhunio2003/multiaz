@@ -121,6 +121,51 @@ class JwtAuthFilterTest {
 
     }
 
+    @Test
+    void shouldListUserIdHeaderOnlyOnce() throws IOException, ServletException {
+
+        String token = signTokenWith(TEST_JWT_SECRET);
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/predictions");
+
+        request.addHeader("Authorization", "Bearer " + token);
+        request.addHeader("x-user-id", "id-user-id");
+
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        MockFilterChain chain = new MockFilterChain();
+
+        jwtAuthFilter.doFilter(request, response, chain);
+
+        HttpServletRequest forwarded = (HttpServletRequest) chain.getRequest();
+
+        assertEquals(200, response.getStatus());
+        assertNotNull(chain.getRequest());
+        assertEquals(1, Collections.list(forwarded.getHeaderNames()).stream().filter(name -> name.equalsIgnoreCase("x-user-id")).count());
+
+    } 
+
+    @Test
+    void shouldListUserIdHeaderWhenClientDoesNotSendIt() throws IOException, ServletException {
+
+        String token = signTokenWith(TEST_JWT_SECRET);
+
+        MockHttpServletRequest request = new MockHttpServletRequest("GET", "/predictions");
+
+        request.addHeader("Authorization", "Bearer " + token);
+
+        MockHttpServletResponse response = new MockHttpServletResponse();
+        MockFilterChain chain = new MockFilterChain();
+
+        jwtAuthFilter.doFilter(request, response, chain);
+
+        HttpServletRequest forwarded = (HttpServletRequest) chain.getRequest();
+
+        assertEquals(200, response.getStatus());
+        assertNotNull(chain.getRequest());
+        assertEquals(1, Collections.list(forwarded.getHeaderNames()).stream().filter(name -> name.equalsIgnoreCase("x-user-id")).count());
+
+    }
+
     // Simula el comportamiento de JwtService del servicio AUTH-SERVICE     
     private String signTokenWith(String secret) {
 

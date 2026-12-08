@@ -113,6 +113,18 @@ public class JwtAuthFilter implements Filter{
             return super.getHeaders(name);
         }
 
+        @Override
+        public Enumeration<String> getHeaderNames() {
+            List<String> namesHeader = Collections.list(super.getHeaderNames());
+
+            namesHeader.removeIf(name -> name.equalsIgnoreCase(USER_ID_HEADER));
+
+            namesHeader.add(USER_ID_HEADER);
+
+            return Collections.enumeration(namesHeader);
+
+        }
+
     }
   
 }
