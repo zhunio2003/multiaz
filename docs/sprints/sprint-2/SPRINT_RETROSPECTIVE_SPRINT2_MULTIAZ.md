@@ -32,7 +32,7 @@
 
 | # | Observación |
 |---|-------------|
-| 1 | El sprint cubrió tecnologías completamente desconocidas desde el rol de backend (diseño de sistemas, tokens, paleta de colores, espaciado, tipografía). El tiempo de aprendizaje no estaba planificado explícitamente, lo que generó fricción en las primeras historias del sprint. |
+| 1 | El sprint cubrió tecnologías completamente desconocidas desde el rol de backend (sistema de diseño: tokens, paleta de colores, espaciado, tipografía). El tiempo de aprendizaje no estaba planificado explícitamente, lo que generó fricción en las primeras historias del sprint. |
 | 2 | Los design patterns en Dart/Flutter (Singleton, Factory constructor, patrón de callback) generaron confusión significativa. La analogía inicial con patrones de Spring Boot (`@Controller`, beans) no aplica — son paradigmas distintos. Se llegó a las tareas con conocimiento cero sobre estos conceptos en el contexto de Dart. |
 | 3 | El aprendizaje en varias historias quedó a nivel táctico: el código funciona y fue escrito por el desarrollador, pero la comprensión conceptual de algunos mecanismos es parcial. Esto aplica especialmente a Dart, React y el funcionamiento interno de los interceptores. |
 

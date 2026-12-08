@@ -9,9 +9,9 @@
 
 ## 1. Visión General del Sistema
 
-Este sistema es una **plataforma de predicciones** impulsada por modelos de Inteligencia Artificial de tipo NLP. No se trata de un sistema acoplado a un número fijo de modelos, sino de una plataforma **genérica, escalable y agnóstica** que permite registrar, orquestar y consumir modelos de IA como plugins independientes.
+Este sistema es una **plataforma de predicciones** impulsada por modelos de Inteligencia Artificial de tipo NLP ligeros: clasificadores de texto clásicos que corren en CPU y se reentrenan en segundos. No se trata de un sistema acoplado a un número fijo de modelos, sino de una plataforma **genérica, escalable y agnóstica** que permite registrar, orquestar y consumir modelos de IA como plugins independientes.
 
-Actualmente la plataforma opera con 5 modelos de predicción (noticias, precios de autos, etc.), pero su diseño permite agregar nuevos modelos en el futuro sin modificar la arquitectura ni afectar los servicios existentes.
+Actualmente la plataforma opera con 5 modelos de predicción sobre texto (noticias falsas, sentimiento, etc.), pero su diseño permite agregar nuevos modelos en el futuro sin modificar la arquitectura ni afectar los servicios existentes.
 
 ## Principios de diseño
 
@@ -114,7 +114,7 @@ Es el **director de orquesta** del sistema. Es el único componente que se comun
 
 | Modo | Flujo | Caso de uso |
 |------|-------|-------------|
-| **Síncrono (Tiempo Real)** | La app pide → Orquestador llama a la IA → Devuelve respuesta al momento | Predicción de precios de autos |
+| **Síncrono (Tiempo Real)** | La app pide → Orquestador llama a la IA → Devuelve respuesta al momento | Análisis de sentimiento de un comentario |
 | **Asíncrono (Batch)** | El Scheduler ejecuta la IA → Guarda resultados → La app consulta lo ya almacenado | Predicción de noticias |
 
 **Regla fundamental:** Ni la web ni la app móvil hablan directamente con las IAs. Todo pasa por el orquestador.

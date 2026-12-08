@@ -1,0 +1,63 @@
+.card {
+  position: relative;
+  overflow: hidden; /* que los brillos no se salgan de las esquinas redondeadas */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  /*
+   * Fondo con un degradado diagonal casi imperceptible:
+   * un plano liso se ve "plano"; esto le da volumen.
+   */
+  background: linear-gradient(160deg, var(--panel-bg-top), var(--panel-bg-bottom));
+  /* Filo de luz arriba + sombra: la tarjeta "flota" */
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 6%, transparent),
+    0 20px 40px -24px rgb(0 0 0 / 0.8);
+  /* Al cargar el dashboard, cada tarjeta sube y aparece */
+  animation: rise 600ms var(--easing-standard) both;
+}
+
+/* Variante con resplandor verde que sale de abajo (como el "AI insights" del diseño) */
+.card[data-variant='glow']::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -55%;
+  width: 140%;
+  aspect-ratio: 1; /* un círculo perfecto, ancho = alto */
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-primary) 28%, transparent),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* El contenido va encima del brillo */
+.card > * {
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+.title {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

@@ -1,27 +1,18 @@
-# pnpm-workspace.yaml — Configuración de seguridad supply chain (ADR-006)
-# pnpm 11: toda la configuración no-auth va aquí, NO en .npmrc
-# Referencia: docs/adr/ADR-006-MIGRATE-NPM-TO-PNPM-SUPPLY-CHAIN-SECURITY.md
+# ============================================================
+# MULTIAZ
+# Software Supply Chain Security
+# Configuración de seguridad de pnpm (ver ADR-006 de MultIAZ).
+# ============================================================
 
-# === Capa 1: Control de build scripts (reemplaza onlyBuiltDependencies de pnpm 10) ===
-# Mapa explícito: true = permitido ejecutar scripts, false = bloqueado
-# Lista vacía = ningún paquete autorizado por defecto (máxima seguridad)
-allowBuilds: {}
 
-# === Capa 2: Control temporal — 7 días en minutos (CISA recommendation) ===
-# 7 días × 24 horas × 60 minutos = 10080 minutos
-# Default de pnpm 11 es 1440 (1 día) — nosotros usamos 7 días (más estricto)
+# No instalar versiones publicadas hace menos de 7 días (10080 minutos).
+# La mayoría de paquetes maliciosos se detectan y se retiran en ese tiempo.
 minimumReleaseAge: 10080
 
-# === Capa 3: Control de peers ===
-autoInstallPeers: false
-strictPeerDependencies: true
-
-# === Capa 4: Aislamiento de dependencias ===
-nodeLinker: isolated
-
-# === Capa 5: Higiene de runtime ===
-engineStrict: true
-
-# === Capa 6: Bloqueo de subdependencias exóticas (default en pnpm 11) ===
-# Git URLs, tarballs directos bloqueados en dependencias transitivas
+# Prohibir que dependencias transitivas vengan de fuentes "exóticas"
+# (repos git, tarballs sueltos). Todo debe venir del registro npm.
 blockExoticSubdeps: true
+
+# Si un paquete intenta ejecutar scripts de instalación (postinstall...)
+# y no está aprobado, la instalación FALLA en vez de ignorarlo en silencio.
+strictDepBuilds: true

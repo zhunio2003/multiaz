@@ -8,7 +8,7 @@ services:
        dockerfile: Dockerfile
     container_name: config-service-multiaz
     ports:
-      - "8888:8888"
+      - "127.0.0.1:8888:8888"
     environment:
       - SPRING_PROFILES_ACTIVE=native
     networks:
@@ -28,7 +28,7 @@ services:
       dockerfile: Dockerfile
     container_name: service-discovery-multiaz
     ports:
-      - "8761:8761"
+      - "127.0.0.1:8761:8761"
     networks:
       - net-gateway
       - net-prediction
@@ -70,7 +70,7 @@ services:
       dockerfile: Dockerfile
     container_name: auth-service-multiaz
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     environment:
       - AUTH_DB_USER=${AUTH_DB_USER}
       - POSTGRES_AUTH_PASS=${POSTGRES_AUTH_PASS}
@@ -102,7 +102,7 @@ services:
       dockerfile: Dockerfile
     container_name: model-registry-multiaz
     ports:
-      - "8083:8083"
+      - "127.0.0.1:8083:8083"
     environment:
       - SPRING_PROFILES_ACTIVE=dev
       - SPRING_MONGODB_URI=mongodb://${MONGODB_USER}:${MONGODB_PASS}@mongodb-multiaz:27017/model_registry?authSource=admin
@@ -129,7 +129,7 @@ services:
       dockerfile: Dockerfile
     container_name: prediction-orchestrator-multiaz
     ports:
-      - "8084:8084"
+      - "127.0.0.1:8084:8084"
     environment:
       - PREDICTION_ORCHESTRATOR_DB_USER=${PREDICTION_ORCHESTRATOR_DB_USER}
       - POSTGRES_PREDICTION_ORCHESTRATOR_PASS=${POSTGRES_PREDICTION_ORCHESTRATOR_PASS}
@@ -159,7 +159,7 @@ services:
       dockerfile: Dockerfile
     container_name: fake-news-detector-multiaz
     ports:
-      - "8091:8091"
+      - "127.0.0.1:8091:8091"
     networks:
       - net-prediction
     healthcheck:
@@ -175,7 +175,7 @@ services:
       dockerfile: Dockerfile
     container_name: job-recommender-multiaz
     ports:
-      - "8092:8092"
+      - "127.0.0.1:8092:8092"
     networks:
       - net-prediction
     healthcheck:
@@ -191,7 +191,7 @@ services:
       dockerfile: Dockerfile
     container_name: personality-classifier-multiaz
     ports:
-      - "8093:8093"
+      - "127.0.0.1:8093:8093"
     networks:
       - net-prediction
     healthcheck:
@@ -207,7 +207,7 @@ services:
       dockerfile: Dockerfile
     container_name: university-ranking-predictor-multiaz
     ports:
-      - "8094:8094"
+      - "127.0.0.1:8094:8094"
     networks:
       - net-prediction
     healthcheck:
@@ -223,7 +223,7 @@ services:
       dockerfile: Dockerfile
     container_name: vehicle-price-predictor-multiaz
     ports:
-      - "8095:8095"
+      - "127.0.0.1:8095:8095"
     networks:
       - net-prediction
     healthcheck:
@@ -238,8 +238,8 @@ services:
     image: rabbitmq:4-management
     container_name: rabbitmq-multiaz
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
     environment:
       - RABBITMQ_DEFAULT_USER=${RABBITMQ_USER}
       - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASS}
@@ -255,7 +255,7 @@ services:
     environment:
       - REDIS_PASSWORD=${REDIS_PASS}
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     command: ["redis-server", "--requirepass", "${REDIS_PASS}"]
     volumes:
       - vol-redis:/data
@@ -266,7 +266,7 @@ services:
     image: postgres:17
     container_name: postgresql-multiaz
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
       - POSTGRES_USER=${POSTGRESQL_USER}
       - POSTGRES_PASSWORD=${POSTGRESQL_PASS}
@@ -293,7 +293,7 @@ services:
     image: mongo:8
     container_name: mongodb-multiaz
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     environment:
       - MONGO_INITDB_ROOT_USERNAME=${MONGODB_USER}
       - MONGO_INITDB_ROOT_PASSWORD=${MONGODB_PASS}  
@@ -306,8 +306,8 @@ services:
     image: minio/minio:latest
     container_name: minio-multiaz
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     environment:
       - MINIO_ROOT_USER=${MINIO_USER}
       - MINIO_ROOT_PASSWORD=${MINIO_PASS}
@@ -322,8 +322,8 @@ services:
     image: mailhog/mailhog
     container_name: mailhog-multiaz
     ports:
-      - "1025:1025" # STMP (Enviar email)
-      - "8025:8025" # Web interface
+      - "127.0.0.1:1025:1025" # STMP (Enviar email)
+      - "127.0.0.1:8025:8025" # Web interface
     networks:
       - net-database
   

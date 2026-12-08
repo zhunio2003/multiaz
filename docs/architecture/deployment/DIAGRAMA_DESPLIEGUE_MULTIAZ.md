@@ -42,6 +42,8 @@ Cada componente del sistema MultIAZ se despliega como un **contenedor Docker ind
 
 El sistema MultIAZ se compone de **26 contenedores Docker**, organizados en 5 grupos.
 
+> Este inventario es el diseño completo del Sprint 0. Lo que está levantado hoy en `docker/docker-compose.yml` se resume en la sección [9. Estado Actual](#9-estado-actual-sprint-7).
+
 ---
 
 ### 3.1 Capa de Entrada — 1 Contenedor
@@ -189,7 +191,7 @@ Un contenedor puede pertenecer a **múltiples redes** simultáneamente cuando ne
 | redis | Caché compartida consumida por servicios que requieren respuestas rápidas. |
 | minio | Object Storage consumido por servicios que gestionan archivos pesados. |
 | auth-service | Persiste usuarios, roles y sesiones en PostgreSQL. |
-| model-registry | Persiste metadata de modelos y versiones en PostgreSQL. |
+| model-registry | Persiste metadata de modelos y versiones en MongoDB. |
 | prediction-storage | Persiste predicciones en PostgreSQL, detalles expandidos en MongoDB y consulta caché en Redis. |
 | scheduler-service | Persiste configuración de jobs y ejecuciones en PostgreSQL. |
 | dataset-management | Persiste metadata en PostgreSQL y almacena archivos en MinIO. |
@@ -366,3 +368,42 @@ Cada contenedor recibe su configuración a través de **variables de entorno**, 
 |------------|-------------------|
 | Mobile App (Flutter) | Se compila como aplicación nativa instalada en dispositivos de los usuarios. |
 | CI/CD Pipeline (GitHub Actions) | Se ejecuta en los servidores de GitHub, no en la infraestructura propia. |
+
+---
+
+## 9. Estado Actual (Sprint 7)
+
+Esta sección describe lo que está levantado hoy en `docker/docker-compose.yml`. Cuando no coincide con las secciones anteriores, manda el `docker-compose.yml`: las secciones 3 a 8 son el diseño completo al que se quiere llegar.
+
+### 9.1 Contenedores Levantados
+
+Todos los contenedores llevan el sufijo `-multiaz` en su nombre.
+
+| Contenedor | Puerto | Redes | Notas |
+|------------|--------|-------|-------|
+| config-service-multiaz | 8888 | net-gateway | |
+| service-discovery-multiaz | 8761 | net-gateway, net-prediction | |
+| api-gateway-multiaz | 8080 | net-gateway | Único puerto publicado hacia la LAN |
+| auth-service-multiaz | 8081 | net-gateway, net-database | PostgreSQL, Redis y MailHog |
+| model-registry-multiaz | 8083 | net-gateway, net-database | MongoDB |
+| prediction-orchestrator-multiaz | 8084 | net-gateway, net-database, net-prediction | Guarda las predicciones en PostgreSQL |
+| fake-news-detector-multiaz | 8091 | net-prediction | Servicio de IA |
+| job-recommender-multiaz | 8092 | net-prediction | Servicio de IA |
+| personality-classifier-multiaz | 8093 | net-prediction | Servicio de IA |
+| university-ranking-predictor-multiaz | 8094 | net-prediction | Servicio de IA |
+| vehicle-price-predictor-multiaz | 8095 | net-prediction | Servicio de IA |
+| rabbitmq-multiaz | 5672 / 15672 | net-message | Ningún servicio está todavía en `net-message` |
+| redis-multiaz | 6379 | net-database | |
+| postgresql-multiaz | 5432 | net-database | |
+| mongodb-multiaz | 27017 | net-database | |
+| minio-multiaz | 9000 / 9001 | net-database | |
+| mailhog-multiaz | 1025 / 8025 | net-database | SMTP de desarrollo (DT-002) |
+| backup-multiaz | — | net-database | Backups de PostgreSQL y MongoDB hacia MinIO (T-15.2.5) |
+
+### 9.2 Diferencias con el Diseño
+
+- **Puertos publicados:** solo el API Gateway (8080) se publica hacia la LAN. El resto se publica únicamente en `127.0.0.1`, para usarlo desde la propia máquina sin saltarse el gateway desde otros equipos.
+- **Prediction Orchestrator:** usa el puerto 8084 (el diseño le asignaba 8082) y guarda las predicciones en PostgreSQL, por eso está en `net-database` y no en `net-message`. El diseño asigna 8084 a `prediction-storage`: al agregar ese servicio habrá que darle otro puerto.
+- **Servicios de IA:** los cinco `ia-service-N` del diseño ya tienen nombre propio (tabla 9.1).
+- **Contenedores que no estaban en el diseño:** `mailhog-multiaz` y `backup-multiaz`.
+- **Todavía no están en el `docker-compose.yml`:** prediction-storage, scheduler-service, dataset-management, logging-monitoring, notification-service, training-service, admin-web-app y el ELK Stack (con su red `net-logging`). Algunos ya tienen carpeta en `backend/`, pero aún no se despliegan.

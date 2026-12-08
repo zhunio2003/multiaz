@@ -25,7 +25,7 @@
 | Items completados | 5 |
 | Story Points comprometidos | 16 |
 | Story Points completados | 16 |
-| Tareas completadas | 16 / 16 |
+| Tareas completadas | 18 / 18 |
 | Tareas bloqueadas | 0 |
 | Duración real del sprint | 14 días |
 | **Velocidad Sprint 4** | **16 SP** |
@@ -172,7 +172,7 @@ Componentes implementados:
 
 **T-08.1.6 — Test de integración:**
 - `ModelControllerTest` implementado con `MockMvcBuilders.webAppContextSetup` — reemplazo de `@AutoConfigureMockMvc` incompatible con Spring Boot 4.x.
-- Test marcado con `@Disabled` — Flapdoodle `spring3x:4.18.0` incompatible con Spring Boot 4.x. Registrado como DT-002.
+- Test marcado con `@Disabled` — Flapdoodle `spring3x:4.18.0` incompatible con Spring Boot 4.x. Registrado como DT-003.
 
 **Decisiones técnicas relevantes:**
 - `MongoRepository` sobre `MongoTemplate` — el repositorio provee operaciones CRUD y query derivation sin SQL manual. `MongoTemplate` se reserva para queries complejas que el repositorio no puede expresar.

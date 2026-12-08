@@ -166,8 +166,8 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Horas reales | Estado |
 |----------|-------------------------|------------|--------------|--------|
-| T-DT009.1 | Configurar la URL base de la app por entorno mediante `--dart-define` (variable `API_BASE_URL`) leída con `String.fromEnvironment`, con valor por defecto coherente. Valor para el emulador: `http://10.0.2.2:<puerto del API Gateway definido en docker/docker-compose.yml>`. Verificar en el `AndroidManifest.xml` que el tráfico HTTP sin cifrar está permitido para desarrollo (Android lo bloquea por defecto desde la API 28). Documentar el comando de ejecución por entorno. | 1.5 h | 2.5 h | To Do |
-| T-DT009.2 | Levantar el stack con Docker Compose y confirmar con `docker compose ps` que los servicios necesarios están `Up` / `healthy` (gateway, auth, model-registry, orchestrator, bases de datos, `fake-news-detector`). Confirmar con `curl` desde el host el health del gateway. Ejecutar el flujo completo en el emulador recorriendo los 5 CA de HU-02.2 con screenshots. Provocar el caso de AI Service no disponible (detener `fake-news-detector`) y verificar el mensaje de error. Consultar `predictions` en PostgreSQL y confirmar la fila. Reconfirmar la estabilidad de `adb devices` durante la sesión. | 1.5 h | 2.5 h | To Do |
+| T-DT009.1 | Configurar la URL base de la app por entorno mediante `--dart-define` (variable `API_BASE_URL`) leída con `String.fromEnvironment`, con valor por defecto coherente. Valor para el emulador: `http://10.0.2.2:<puerto del API Gateway definido en docker/docker-compose.yml>`. Verificar en el `AndroidManifest.xml` que el tráfico HTTP sin cifrar está permitido para desarrollo (Android lo bloquea por defecto desde la API 28). Documentar el comando de ejecución por entorno. | 1.5 h | 2.5 h | Done |
+| T-DT009.2 | Levantar el stack con Docker Compose y confirmar con `docker compose ps` que los servicios necesarios están `Up` / `healthy` (gateway, auth, model-registry, orchestrator, bases de datos, `fake-news-detector`). Confirmar con `curl` desde el host el health del gateway. Ejecutar el flujo completo en el emulador recorriendo los 5 CA de HU-02.2 con screenshots. Provocar el caso de AI Service no disponible (detener `fake-news-detector`) y verificar el mensaje de error. Consultar `predictions` en PostgreSQL y confirmar la fila. Reconfirmar la estabilidad de `adb devices` durante la sesión. | 1.5 h | 2.5 h | Done |
 
 ---
 
@@ -177,16 +177,16 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 **Horas estimadas:** 1.5 h  
 **Riesgo:** Bajo — decisión documentada, sin código.
 
-**Decisión de Planning (opción 3 del Sprint Review 6):** los servicios Python no se registran en Eureka. El Prediction Orchestrator los invoca por el `endpointUrl` almacenado en el Model Registry (MongoDB), que es el contrato model-agnostic del proyecto. Registrarlos en Eureka no aporta descubrimiento adicional y obliga a agregar una dependencia de terceros (`py-eureka-client`) o a mantener un cliente HTTP propio, ampliando la superficie de la cadena de suministro (criterio coherente con ADR-004). La decisión se formaliza en ADR-007.
+**Decisión de Planning (opción 3 del Sprint Review 6):** los servicios Python no se registran en Eureka. El Prediction Orchestrator los invoca por el `endpointUrl` almacenado en el Model Registry (MongoDB), que es el contrato model-agnostic del proyecto. Registrarlos en Eureka no aporta descubrimiento adicional y obliga a agregar una dependencia de terceros (`py-eureka-client`) o a mantener un cliente HTTP propio, ampliando la superficie de la cadena de suministro (criterio coherente con ADR-004). La decisión se formaliza en ADR-008.
 
 **Criterios de aceptación:**
-1. Existe `ADR-007` en formato Michael Nygard (cuerpo en español, encabezados en inglés) con contexto, alternativas evaluadas (registro manual vía API REST de Eureka, `py-eureka-client`, no registrar), decisión y consecuencias.
+1. Existe `ADR-008` en formato Michael Nygard (cuerpo en español, encabezados en inglés) con contexto, alternativas evaluadas (registro manual vía API REST de Eureka, `py-eureka-client`, no registrar), decisión y consecuencias.
 2. El criterio de aceptación 1 de TS-FN.1 («se registra como `fake-news-detector` en Eureka») queda enmendado formalmente, no ignorado.
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Horas reales | Estado |
 |----------|-------------------------|------------|--------------|--------|
-| T-DT008.1 | Redactar `ADR-007` siguiendo la plantilla de los ADR anteriores (numeración secuencial tras ADR-006), documentando contexto, las tres alternativas, la decisión y sus consecuencias (incluido qué se pierde: visibilidad de los servicios Python en el dashboard de Eureka y health-checking centralizado). | 1 h | 1.5 h | To Do |
-| T-DT008.2 | Registrar la enmienda del CA1 de TS-FN.1 en el Product Backlog y en las Adaptaciones del Sprint Review 7, referenciando ADR-007. | 0.5 h | 1.5 h | To Do |
+| T-DT008.1 | Redactar `ADR-008` siguiendo la plantilla de los ADR anteriores (numeración secuencial tras ADR-007), documentando contexto, las tres alternativas, la decisión y sus consecuencias (incluido qué se pierde: visibilidad de los servicios Python en el dashboard de Eureka y health-checking centralizado). | 1 h | 1.5 h | Done |
+| T-DT008.2 | Registrar la enmienda del CA1 de TS-FN.1 en el Product Backlog y en las Adaptaciones del Sprint Review 7, referenciando ADR-008. | 0.5 h | 1.5 h | Done |
 
 ---
 
@@ -194,11 +194,11 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 
 | ID Tarea | Descripción | Horas Est. | Horas reales | Estado |
 |---|---|---|---|---|
-| T-DT010.1 | **Pruebas automatizadas (caso positivo)**: crear pruebas que firmen un token como lo hace el emisor (`auth-service`) y verifiquen que el gateway lo acepte correctamente. | 0.5 h | 2 h | To Do |
-| T-DT010.2 | **Pruebas automatizadas (caso negativo)**: verificar que un token con la firma alterada, o firmado con otro secreto, sea rechazado con `401`. Sin esta prueba, un arreglo que deja pasar cualquier token también parecería funcionar. | 0.5 h | 1 h | To Do |
-| T-DT010.3 | **Ajustar la lectura de `jwt.secret` en `api-gateway`**: modificar la forma en que el servicio lee la propiedad para que interprete el secreto igual que `auth-service` (decodificándolo de Base64) y ambos usen los mismos bytes. | 0.5 h | 1 h | To Do |
-| T-DT010.4 | **Reconstruir la imagen del `api-gateway`**: generar de nuevo el `.jar` y la imagen, y recrear el contenedor. Sin este paso el contenedor sigue ejecutando el `.jar` anterior y el `curl` devolvería 401 aunque el arreglo esté hecho. | 0.5 h | 2 h | To Do |
-| T-DT010.5 | **Validación manual con `curl`**: enviar una petición a `/models` por el puerto `8080` con un token válido y comprobar que la respuesta sea `200 OK`. | 0.5 h | 1h | To Do |
+| T-DT010.1 | **Pruebas automatizadas (caso positivo)**: crear pruebas que firmen un token como lo hace el emisor (`auth-service`) y verifiquen que el gateway lo acepte correctamente. | 0.5 h | 2 h | Done |
+| T-DT010.2 | **Pruebas automatizadas (caso negativo)**: verificar que un token con la firma alterada, o firmado con otro secreto, sea rechazado con `401`. Sin esta prueba, un arreglo que deja pasar cualquier token también parecería funcionar. | 0.5 h | 1 h | Done |
+| T-DT010.3 | **Ajustar la lectura de `jwt.secret` en `api-gateway`**: modificar la forma en que el servicio lee la propiedad para que interprete el secreto igual que `auth-service` (decodificándolo de Base64) y ambos usen los mismos bytes. | 0.5 h | 1 h | Done |
+| T-DT010.4 | **Reconstruir la imagen del `api-gateway`**: generar de nuevo el `.jar` y la imagen, y recrear el contenedor. Sin este paso el contenedor sigue ejecutando el `.jar` anterior y el `curl` devolvería 401 aunque el arreglo esté hecho. | 0.5 h | 2 h | Done |
+| T-DT010.5 | **Validación manual con `curl`**: enviar una petición a `/models` por el puerto `8080` con un token válido y comprobar que la respuesta sea `200 OK`. | 0.5 h | 1h | Done |
 | | **Total** | **2.5 h** | **7 h**| |
 
 
@@ -255,8 +255,9 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 | Orden | ID | Item | Justificación |
 |-------|----|------|---------------|
 | 1 | DT-009 | Verificación de HU-02.2 | Cierra una historia comprometida hace un sprint y valida el entorno bajo uso real antes de construir encima. Confirma que las predicciones se persisten (HU-03.1 necesita filas que leer) y deja resuelta la configuración de URL por entorno, que HU-03.1 reutiliza. |
-| 2 | DT-008 | ADR-007 | Sin dependencias, 1.5 h. Se ejecuta tras DT-010 para liquidar la deuda sin ocupar el tramo de mayor riesgo. |
-| 3 | HU-03.1 | Historial de predicciones | Core del sprint. Orden interno por dependencia: T-HU031.1 → .2 → .3 (backend completo y probado) → .4 → .5 → .6 (Flutter) → .7 (verificación). El frontend no se inicia hasta que los endpoints respondan correctamente. |
+| 2 | DT-010 | Interpretación de `jwt.secret` | Trabajo no planificado: el gateway rechazaba con 401 todo token válido, lo que bloqueaba el CA2 de DT-009 y toda HU-03.1. No podía diferirse. |
+| 3 | DT-008 | ADR-008 | Sin dependencias, 1.5 h. Se ejecuta tras DT-010 para liquidar la deuda sin ocupar el tramo de mayor riesgo. |
+| 4 | HU-03.1 | Historial de predicciones | Core del sprint. Orden interno por dependencia: T-HU031.1 → .2 → .3 (backend completo y probado) → .4 → .5 → .6 (Flutter) → .7 (verificación). El frontend no se inicia hasta que los endpoints respondan correctamente. |
 
 ---
 

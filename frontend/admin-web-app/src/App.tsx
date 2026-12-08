@@ -1,17 +1,37 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import LandingPage from './pages/LandingPage';
-import LoginPage from './pages/LoginPage';
+/**
+  * APP — el componente raíz.
+  * Por ahora está vacío: las pantallas (y las rutas) llegan en los
+  * próximos commits.
+  * ============================================================
+  *  APP — el componente raíz: aquí se definen las RUTAS
+  * ============================================================
+  *  Con react-router, la URL decide qué pantalla se ve:
+  *
+  *    /login            → LoginPage (pública)
+  *    cualquier otra    → 404
+  *
+  *  El panel (/) y sus módulos se agregan en los próximos commits.
+  *  La sesión NO vive aquí: está en AuthProvider (ver main.tsx).
+  * ============================================================
+*/
 
-function App() {
+import { createBrowserRouter, RouterProvider } from "react-router";
+import { NotFoundPage, RouteErrorPage } from "./core/pages/NotFoundPage";
+import { LoginPage } from "./features/auth/pages/LoginPage";
 
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<LandingPage />}/>
-        <Route path='/login' element={<LoginPage />}/>
-      </Routes>
-    </BrowserRouter>
-  )
+const router  = createBrowserRouter([
+  {
+    path: '/login',
+    element: <LoginPage />,
+    errorElement: <RouteErrorPage />
+  },
+  {
+    // "*" = cualquier URL que no coincidió con nada de arriba
+    path: '*',
+    element: <NotFoundPage />
+  },
+]);
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }
-
-export default App
