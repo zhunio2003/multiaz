@@ -128,8 +128,6 @@ services:
       context: ../backend/core/prediction-orchestrator
       dockerfile: Dockerfile
     container_name: prediction-orchestrator-multiaz
-    ports:
-      - "127.0.0.1:8084:8084"
     environment:
       - PREDICTION_ORCHESTRATOR_DB_USER=${PREDICTION_ORCHESTRATOR_DB_USER}
       - POSTGRES_PREDICTION_ORCHESTRATOR_PASS=${POSTGRES_PREDICTION_ORCHESTRATOR_PASS}
