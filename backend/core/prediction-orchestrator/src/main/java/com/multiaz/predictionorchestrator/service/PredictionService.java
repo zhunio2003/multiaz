@@ -62,17 +62,17 @@ public class PredictionService {
                                               .bodyToMono(new ParameterizedTypeReference<Map<String,Object>>() {})
                                               .block();
 
-      PredictionResponseDTO responseDTO = PredictionResponseDTO.builder()
-                                            .modelId(model.id())
-                                            .modelName(model.name())
-                                            .predictionId(prediction.getId().toString())
-                                            .status(PredictionStatus.COMPLETED)
-                                            .result(aiResult)
-                                            .createdAt(prediction.getCreatedAt())
-                                            .build();
+      PredictionResponseDTO responseDTO = new PredictionResponseDTO(
+                                            model.id(),
+                                            prediction.getCreatedAt(),
+                                            PredictionStatus.COMPLETED,
+                                            model.name(),
+                                            prediction.getId().toString(),
+                                            aiResult
+                                          );
 
       prediction.setStatus(PredictionStatus.COMPLETED);
-      prediction.setOutputData(responseDTO.getResult());
+      prediction.setOutputData(responseDTO.result());
 
       return responseDTO;
 
