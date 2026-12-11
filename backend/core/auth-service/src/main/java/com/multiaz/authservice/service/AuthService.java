@@ -104,7 +104,7 @@ public class AuthService {
 
   public void logout(LogoutRequestDTO dto) {
       
-    refreshTokenRepository.findById(dto.getRefreshToken()).ifPresent(token -> {
+    refreshTokenRepository.findById(dto.refreshToken()).ifPresent(token -> {
       token.setUsed(true);
       refreshTokenRepository.save(token);
     });
