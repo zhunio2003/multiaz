@@ -33,14 +33,14 @@ public class PredictionService {
 
     ModelDTO model = modelRegistryClient.getModelById(dto.getModelId());
 
-    if (!model.getStatus().equals("ACTIVE")) {
+    if (!model.status().equals("ACTIVE")) {
       throw new ModelNotActiveException("Model is not active " + dto.getModelId());  
     }
 
     Prediction prediction = Prediction.builder()
         .userId(userId)
-        .modelId(model.getId())
-        .modelName(model.getName())
+        .modelId(model.id())
+        .modelName(model.name())
         .status(PredictionStatus.PENDING)
         .inputData(dto.getInputData())
         .build();
@@ -50,21 +50,21 @@ public class PredictionService {
     try {
       // Call IA
       Map<String, Object> aiResult = webClientBuilder
-                                              .baseUrl(model.getEndpointUrl())
+                                              .baseUrl(model.endpointUrl())
                                               .build()
                                               .post()
                                               .uri("/prediction/")
                                               .retrieve()
                                               .onStatus(
                                                 status -> status.value() == 404,
-                                                response -> Mono.error(new ModelNotFoundException("IA not found " + model.getName()))
+                                                response -> Mono.error(new ModelNotFoundException("IA not found " + model.name()))
                                               )
                                               .bodyToMono(new ParameterizedTypeReference<Map<String,Object>>() {})
                                               .block();
 
       PredictionResponseDTO responseDTO = PredictionResponseDTO.builder()
-                                            .modelId(model.getId())
-                                            .modelName(model.getName())
+                                            .modelId(model.id())
+                                            .modelName(model.name())
                                             .predictionId(prediction.getId().toString())
                                             .status(PredictionStatus.COMPLETED)
                                             .result(aiResult)
