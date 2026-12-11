@@ -72,10 +72,7 @@ public class AuthService {
 
     createAndSaveRefreshToken(user, refresh);
 
-    return AuthResponseDTO.builder()
-      .accessToken(access)
-      .refreshToken(refresh)
-      .build();
+    return new AuthResponseDTO(access, refresh);
 
   }
 
@@ -94,10 +91,7 @@ public class AuthService {
 
     createAndSaveRefreshToken(user, refresh);
 
-    return AuthResponseDTO.builder()
-      .accessToken(access)
-      .refreshToken(refresh)
-      .build();
+    return new AuthResponseDTO(access, refresh);
 
   }
 
@@ -133,10 +127,7 @@ public class AuthService {
 
     createAndSaveRefreshToken(user, refresh);
 
-    return AuthResponseDTO.builder()
-      .accessToken(access)
-      .refreshToken(refresh)
-      .build();
+    return new AuthResponseDTO(access, refresh);
     
   }
 

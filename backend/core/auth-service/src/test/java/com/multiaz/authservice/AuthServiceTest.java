@@ -81,8 +81,8 @@ class AuthServiceTest {
     AuthResponseDTO response = authService.login(dto);
 
     assertNotNull(response);
-    assertNotNull(response.getAccessToken());
-    assertNotNull(response.getRefreshToken());
+    assertNotNull(response.accessToken());
+    assertNotNull(response.refreshToken());
   }
 
   @Test
