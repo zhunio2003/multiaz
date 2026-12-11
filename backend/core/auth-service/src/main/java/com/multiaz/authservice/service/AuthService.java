@@ -114,7 +114,7 @@ public class AuthService {
 
   public AuthResponseDTO refreshToken(RefreshRequestDTO dto) {
 
-    RefreshToken refreshToken = refreshTokenRepository.findById(dto.getRefreshToken()).
+    RefreshToken refreshToken = refreshTokenRepository.findById(dto.refreshToken()).
       orElseThrow(() -> new RuntimeException("Refresh Token no found"));
 
     if (refreshToken.isUsed()) {
