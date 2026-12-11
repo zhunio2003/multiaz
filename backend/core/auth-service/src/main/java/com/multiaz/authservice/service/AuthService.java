@@ -157,7 +157,7 @@ public class AuthService {
 
   public void recoverPassword(PasswordRecoverRequestDTO dto) {
 
-    Optional<User> userOptional = userRepository.findByEmail(dto.getEmail());
+    Optional<User> userOptional = userRepository.findByEmail(dto.email());
 
     if(userOptional.isEmpty()) {
       return;
