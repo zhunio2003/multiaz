@@ -48,19 +48,19 @@ public class AuthService {
 
   public AuthResponseDTO register(RegisterRequestDTO dto) {
 
-    if (userRepository.findByEmail(dto.getEmail()).isPresent()) {
+    if (userRepository.findByEmail(dto.email()).isPresent()) {
       throw new RuntimeException("Email already registered");
     }
 
-    String hashedPassword = passwordEncoder.encode(dto.getPassword());
+    String hashedPassword = passwordEncoder.encode(dto.password());
 
     Role role = roleRepository.findByName("CUSTOMER")
         .orElseThrow(() -> new RuntimeException("Role not found"));
 
 
     User user = User.builder()
-      .name(dto.getName())
-      .email(dto.getEmail())
+      .name(dto.name())
+      .email(dto.email())
       .passwordHash(hashedPassword)
       .roles(Set.of(role))
       .build();

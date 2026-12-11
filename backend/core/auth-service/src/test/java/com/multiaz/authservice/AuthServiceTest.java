@@ -125,11 +125,7 @@ class AuthServiceTest {
                     .passwordHash("hashedPassword")
                   .build();
                   
-    RegisterRequestDTO dto = RegisterRequestDTO.builder()
-                            .name("test")
-                            .email("test@gmail.com")
-                            .password("12345")
-                        .build();
+    RegisterRequestDTO dto = new RegisterRequestDTO("test", "test@gmail.com", "12345");
 
     
     when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(user));
@@ -143,11 +139,7 @@ class AuthServiceTest {
 
     Role role = Role.builder().name("CUSTOMER").build();
                 
-    RegisterRequestDTO dto = RegisterRequestDTO.builder()
-                            .name("test")
-                            .email("test@gmail.com")
-                            .password("12345")
-                        .build();
+    RegisterRequestDTO dto = new RegisterRequestDTO("test", "test@gmail.com", "12345");
 
     
     when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
