@@ -82,10 +82,10 @@ public class AuthService {
 
   public AuthResponseDTO login(LoginRequestDTO request) {
 
-    User user = userRepository.findByEmail(request.getEmail()).
+    User user = userRepository.findByEmail(request.email()).
       orElseThrow(() -> new BadCredentialsException("Credenciales incorrectas"));
 
-    if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+    if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
       throw new BadCredentialsException("Credenciales incorrectas");
     }
 
