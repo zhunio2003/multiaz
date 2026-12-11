@@ -216,7 +216,7 @@ public class AuthService {
     try {
 
       MessageDigest digest = MessageDigest.getInstance("SHA-256");
-      byte[] hashBytes = digest.digest(dto.getToken().getBytes(StandardCharsets.UTF_8));
+      byte[] hashBytes = digest.digest(dto.token().getBytes(StandardCharsets.UTF_8));
       tokenHash = HexFormat.of().formatHex(hashBytes);
 
     } catch (NoSuchAlgorithmException e) {
@@ -241,7 +241,7 @@ public class AuthService {
       throw new RuntimeException("CODE EXPIRATION");
     }
 
-    String hashedPassword = passwordEncoder.encode(dto.getPassword());
+    String hashedPassword = passwordEncoder.encode(dto.password());
     
     User user = userRepository.findById(passwordResetToken.getUserId()).orElseThrow(() -> new RuntimeException("user not found"));
     user.setPasswordHash(hashedPassword);
