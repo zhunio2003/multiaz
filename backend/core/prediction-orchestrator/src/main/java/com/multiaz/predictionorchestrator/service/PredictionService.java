@@ -31,10 +31,10 @@ public class PredictionService {
 
   public PredictionResponseDTO predict(String userId, PredictionRequestDTO dto) {
 
-    ModelDTO model = modelRegistryClient.getModelById(dto.getModelId());
+    ModelDTO model = modelRegistryClient.getModelById(dto.modelId());
 
     if (!model.status().equals("ACTIVE")) {
-      throw new ModelNotActiveException("Model is not active " + dto.getModelId());  
+      throw new ModelNotActiveException("Model is not active " + dto.modelId());  
     }
 
     Prediction prediction = Prediction.builder()
@@ -42,7 +42,7 @@ public class PredictionService {
         .modelId(model.id())
         .modelName(model.name())
         .status(PredictionStatus.PENDING)
-        .inputData(dto.getInputData())
+        .inputData(dto.inputData())
         .build();
 
     predictionRepository.save(prediction);
