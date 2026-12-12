@@ -22,6 +22,10 @@ public class GlobalExceptionHandler {
   public ResponseEntity<String> handlerAiServiceException(AiServiceException ex) {
     return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body("IA SERVICE ERROR");
   }
-    
+
+  @ExceptionHandler(PredictionNotFoundException.class)
+  public ResponseEntity<String> handlePredictionNotFoundException(PredictionNotFoundException ex) {
+    return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Prediction not found");
+  }
     
 }
