@@ -3,6 +3,7 @@ package com.multiaz.predictionorchestrator.service;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
@@ -10,12 +11,15 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 import com.multiaz.predictionorchestrator.client.ModelRegistryClient;
 import com.multiaz.predictionorchestrator.dto.ModelDTO;
+import com.multiaz.predictionorchestrator.dto.PredictionDetailDTO;
+import com.multiaz.predictionorchestrator.dto.PredictionHistoryItemDTO;
 import com.multiaz.predictionorchestrator.dto.PredictionRequestDTO;
 import com.multiaz.predictionorchestrator.dto.PredictionResponseDTO;
 import com.multiaz.predictionorchestrator.enums.PredictionStatus;
 import com.multiaz.predictionorchestrator.exception.AiServiceException;
 import com.multiaz.predictionorchestrator.exception.ModelNotActiveException;
 import com.multiaz.predictionorchestrator.exception.ModelNotFoundException;
+import com.multiaz.predictionorchestrator.exception.PredictionNotFoundException;
 import com.multiaz.predictionorchestrator.model.Prediction;
 import com.multiaz.predictionorchestrator.repository.PredictionRepository;
 
@@ -91,10 +95,20 @@ public class PredictionService {
 
   }
 
-  public List<Prediction> getHistory(String userId) {
+  public List<PredictionHistoryItemDTO> getHistory(String userId) {
     
-    return predictionRepository.findByUserIdOrderByCreatedAtDesc(userId);
+    return predictionRepository.findByUserIdOrderByCreatedAtDesc(userId).stream()
+      .map(PredictionHistoryItemDTO::from)
+      .toList();
 
+  }
+
+  public PredictionDetailDTO getPredictionDetail(UUID id, String userId) {
+
+    return predictionRepository.findByIdAndUserId(id, userId)
+      .map(PredictionDetailDTO::from)
+      .orElseThrow(() -> new PredictionNotFoundException("Prediction not found: " + id));
+      
   }
 
 }
