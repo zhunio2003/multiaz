@@ -71,10 +71,7 @@ class AuthServiceTest {
                   .roles(Set.of(role))
                 .build();
 
-    LoginRequestDTO dto = LoginRequestDTO.builder()
-                            .email("test@gmail.com")
-                            .password("hashedPassword")
-                          .build();
+    LoginRequestDTO dto = new LoginRequestDTO("test@gmail.com", "hashedPassword");
     
     when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(user));
     when(passwordEncoder.matches(anyString(), anyString())).thenReturn(true);
@@ -84,17 +81,14 @@ class AuthServiceTest {
     AuthResponseDTO response = authService.login(dto);
 
     assertNotNull(response);
-    assertNotNull(response.getAccessToken());
-    assertNotNull(response.getRefreshToken());
+    assertNotNull(response.accessToken());
+    assertNotNull(response.refreshToken());
   }
 
   @Test
   void loginEmailInexistent_throwsBadCredentialsException() {
 
-    LoginRequestDTO dto = LoginRequestDTO.builder()
-                            .email("test@gmail.com")
-                            .password("12345")
-                        .build();
+    LoginRequestDTO dto = new LoginRequestDTO("test@gmail.com", "12345");
     
     when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
 
@@ -105,10 +99,7 @@ class AuthServiceTest {
   @Test
   void loginPasswordIncorrect_throwsBadCredentialsException() {
 
-    LoginRequestDTO dto = LoginRequestDTO.builder()
-                            .email("test@gmail.com")
-                            .password("12345")
-                        .build();
+    LoginRequestDTO dto = new LoginRequestDTO("test@gmail.com", "12345");
                     
     User user = User.builder()
                   .id(UUID.randomUUID())
@@ -134,11 +125,7 @@ class AuthServiceTest {
                     .passwordHash("hashedPassword")
                   .build();
                   
-    RegisterRequestDTO dto = RegisterRequestDTO.builder()
-                            .name("test")
-                            .email("test@gmail.com")
-                            .password("12345")
-                        .build();
+    RegisterRequestDTO dto = new RegisterRequestDTO("test", "test@gmail.com", "12345");
 
     
     when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(user));
@@ -152,11 +139,7 @@ class AuthServiceTest {
 
     Role role = Role.builder().name("CUSTOMER").build();
                 
-    RegisterRequestDTO dto = RegisterRequestDTO.builder()
-                            .name("test")
-                            .email("test@gmail.com")
-                            .password("12345")
-                        .build();
+    RegisterRequestDTO dto = new RegisterRequestDTO("test", "test@gmail.com", "12345");
 
     
     when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());

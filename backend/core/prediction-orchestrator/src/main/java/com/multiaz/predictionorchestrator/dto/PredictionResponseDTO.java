@@ -5,22 +5,11 @@ import java.util.Map;
 
 import com.multiaz.predictionorchestrator.enums.PredictionStatus;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
-public class PredictionResponseDTO {
-
-    private String modelId;
-    private LocalDateTime createdAt;
-    private PredictionStatus status;
-    private String modelName;
-    private String predictionId;
-    private Map<String, Object> result;
-
-}
+public record PredictionResponseDTO(
+    String modelId,
+    LocalDateTime createdAt,
+    PredictionStatus status,
+    String modelName,
+    String predictionId,
+    Map<String, Object> result
+) {}

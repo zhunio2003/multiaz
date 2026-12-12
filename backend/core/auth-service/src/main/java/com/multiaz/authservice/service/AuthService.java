@@ -48,19 +48,19 @@ public class AuthService {
 
   public AuthResponseDTO register(RegisterRequestDTO dto) {
 
-    if (userRepository.findByEmail(dto.getEmail()).isPresent()) {
+    if (userRepository.findByEmail(dto.email()).isPresent()) {
       throw new RuntimeException("Email already registered");
     }
 
-    String hashedPassword = passwordEncoder.encode(dto.getPassword());
+    String hashedPassword = passwordEncoder.encode(dto.password());
 
     Role role = roleRepository.findByName("CUSTOMER")
         .orElseThrow(() -> new RuntimeException("Role not found"));
 
 
     User user = User.builder()
-      .name(dto.getName())
-      .email(dto.getEmail())
+      .name(dto.name())
+      .email(dto.email())
       .passwordHash(hashedPassword)
       .roles(Set.of(role))
       .build();
@@ -72,20 +72,17 @@ public class AuthService {
 
     createAndSaveRefreshToken(user, refresh);
 
-    return AuthResponseDTO.builder()
-      .accessToken(access)
-      .refreshToken(refresh)
-      .build();
+    return new AuthResponseDTO(access, refresh);
 
   }
 
 
   public AuthResponseDTO login(LoginRequestDTO request) {
 
-    User user = userRepository.findByEmail(request.getEmail()).
+    User user = userRepository.findByEmail(request.email()).
       orElseThrow(() -> new BadCredentialsException("Credenciales incorrectas"));
 
-    if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+    if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
       throw new BadCredentialsException("Credenciales incorrectas");
     }
 
@@ -94,17 +91,14 @@ public class AuthService {
 
     createAndSaveRefreshToken(user, refresh);
 
-    return AuthResponseDTO.builder()
-      .accessToken(access)
-      .refreshToken(refresh)
-      .build();
+    return new AuthResponseDTO(access, refresh);
 
   }
 
 
   public void logout(LogoutRequestDTO dto) {
       
-    refreshTokenRepository.findById(dto.getRefreshToken()).ifPresent(token -> {
+    refreshTokenRepository.findById(dto.refreshToken()).ifPresent(token -> {
       token.setUsed(true);
       refreshTokenRepository.save(token);
     });
@@ -114,7 +108,7 @@ public class AuthService {
 
   public AuthResponseDTO refreshToken(RefreshRequestDTO dto) {
 
-    RefreshToken refreshToken = refreshTokenRepository.findById(dto.getRefreshToken()).
+    RefreshToken refreshToken = refreshTokenRepository.findById(dto.refreshToken()).
       orElseThrow(() -> new RuntimeException("Refresh Token no found"));
 
     if (refreshToken.isUsed()) {
@@ -133,10 +127,7 @@ public class AuthService {
 
     createAndSaveRefreshToken(user, refresh);
 
-    return AuthResponseDTO.builder()
-      .accessToken(access)
-      .refreshToken(refresh)
-      .build();
+    return new AuthResponseDTO(access, refresh);
     
   }
 
@@ -157,7 +148,7 @@ public class AuthService {
 
   public void recoverPassword(PasswordRecoverRequestDTO dto) {
 
-    Optional<User> userOptional = userRepository.findByEmail(dto.getEmail());
+    Optional<User> userOptional = userRepository.findByEmail(dto.email());
 
     if(userOptional.isEmpty()) {
       return;
@@ -216,7 +207,7 @@ public class AuthService {
     try {
 
       MessageDigest digest = MessageDigest.getInstance("SHA-256");
-      byte[] hashBytes = digest.digest(dto.getToken().getBytes(StandardCharsets.UTF_8));
+      byte[] hashBytes = digest.digest(dto.token().getBytes(StandardCharsets.UTF_8));
       tokenHash = HexFormat.of().formatHex(hashBytes);
 
     } catch (NoSuchAlgorithmException e) {
@@ -241,7 +232,7 @@ public class AuthService {
       throw new RuntimeException("CODE EXPIRATION");
     }
 
-    String hashedPassword = passwordEncoder.encode(dto.getPassword());
+    String hashedPassword = passwordEncoder.encode(dto.password());
     
     User user = userRepository.findById(passwordResetToken.getUserId()).orElseThrow(() -> new RuntimeException("user not found"));
     user.setPasswordHash(hashedPassword);

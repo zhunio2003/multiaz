@@ -36,18 +36,18 @@ public class PredictionService {
 
   public PredictionResponseDTO predict(String userId, PredictionRequestDTO dto) {
 
-    ModelDTO model = modelRegistryClient.getModelById(dto.getModelId());
+    ModelDTO model = modelRegistryClient.getModelById(dto.modelId());
 
-    if (!model.getStatus().equals("ACTIVE")) {
-      throw new ModelNotActiveException("Model is not active " + dto.getModelId());  
+    if (!model.status().equals("ACTIVE")) {
+      throw new ModelNotActiveException("Model is not active " + dto.modelId());  
     }
 
     Prediction prediction = Prediction.builder()
         .userId(userId)
-        .modelId(model.getId())
-        .modelName(model.getName())
+        .modelId(model.id())
+        .modelName(model.name())
         .status(PredictionStatus.PENDING)
-        .inputData(dto.getInputData())
+        .inputData(dto.inputData())
         .build();
 
     predictionRepository.save(prediction);
@@ -55,29 +55,29 @@ public class PredictionService {
     try {
       // Call IA
       Map<String, Object> aiResult = webClientBuilder
-                                              .baseUrl(model.getEndpointUrl())
+                                              .baseUrl(model.endpointUrl())
                                               .build()
                                               .post()
                                               .uri("/prediction/")
                                               .retrieve()
                                               .onStatus(
                                                 status -> status.value() == 404,
-                                                response -> Mono.error(new ModelNotFoundException("IA not found " + model.getName()))
+                                                response -> Mono.error(new ModelNotFoundException("IA not found " + model.name()))
                                               )
                                               .bodyToMono(new ParameterizedTypeReference<Map<String,Object>>() {})
                                               .block();
 
-      PredictionResponseDTO responseDTO = PredictionResponseDTO.builder()
-                                            .modelId(model.getId())
-                                            .modelName(model.getName())
-                                            .predictionId(prediction.getId().toString())
-                                            .status(PredictionStatus.COMPLETED)
-                                            .result(aiResult)
-                                            .createdAt(prediction.getCreatedAt())
-                                            .build();
+      PredictionResponseDTO responseDTO = new PredictionResponseDTO(
+                                            model.id(),
+                                            prediction.getCreatedAt(),
+                                            PredictionStatus.COMPLETED,
+                                            model.name(),
+                                            prediction.getId().toString(),
+                                            aiResult
+                                          );
 
       prediction.setStatus(PredictionStatus.COMPLETED);
-      prediction.setOutputData(responseDTO.getResult());
+      prediction.setOutputData(responseDTO.result());
 
       return responseDTO;
 
