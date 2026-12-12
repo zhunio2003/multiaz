@@ -11,13 +11,14 @@ public record PredictionHistoryItemDTO(
     UUID predictionId,
     String modelName,
     PredictionStatus status,
+    Map<String, Object> inputData,
     Map<String, Object> outputData,
     LocalDateTime createdAt
 ) {
     public static PredictionHistoryItemDTO from(Prediction prediction) {
         return new PredictionHistoryItemDTO(
             prediction.getId(), prediction.getModelName(), prediction.getStatus(),
-            prediction.getOutputData(), prediction.getCreatedAt()
+            prediction.getInputData(), prediction.getOutputData(), prediction.getCreatedAt()
         );
     } 
 }
