@@ -1,10 +1,14 @@
 package com.multiaz.predictionorchestrator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -14,6 +18,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.reactive.function.client.WebClient;
 import com.multiaz.predictionorchestrator.client.ModelRegistryClient;
 import com.multiaz.predictionorchestrator.dto.PredictionHistoryItemDTO;
+import com.multiaz.predictionorchestrator.enums.PredictionStatus;
+import com.multiaz.predictionorchestrator.model.Prediction;
 import com.multiaz.predictionorchestrator.repository.PredictionRepository;
 import com.multiaz.predictionorchestrator.service.PredictionService;
 
@@ -29,7 +35,7 @@ class PredictionServiceTest {
 
     @Test
     void shouldReturnEmptyListWhenUserHasNoPredictions() {
-        
+
         String userId = "user-id";
 
         when(predictionRepository.findByUserIdOrderByCreatedAtDesc(userId)).thenReturn(List.of());
@@ -39,4 +45,47 @@ class PredictionServiceTest {
         assertTrue(response.isEmpty());
 
     }
+
+    @Test
+    void shouldMapPredictionsToHistoryItemsWhenUserHasPredictions() {
+
+        UUID id1 = UUID.randomUUID();
+        UUID id2 = UUID.randomUUID();
+
+        Prediction prediction1 = Prediction.builder()
+                                    .id(id1)
+                                    .modelId("model-1")
+                                    .modelName("fake-news-detector")
+                                    .userId("user-1")
+                                    .status(PredictionStatus.COMPLETED)
+                                    .inputData(Map.of("text", "notice 1"))
+                                    .outputData(Map.of("result", "FAKE", "confidence", 0.90))
+                                    .createdAt(LocalDateTime.of(2026, 12, 11, 10, 0))
+                                    .completedAt(LocalDateTime.of(2026, 12, 12, 10, 0))
+                                    .build();
+
+        Prediction prediction2 = Prediction.builder()
+                                    .id(id2)
+                                    .modelId("model-2")
+                                    .modelName("job-recommender")
+                                    .userId("user-1")
+                                    .status(PredictionStatus.FAILED)
+                                    .inputData(Map.of("text", "notice 2"))
+                                    .outputData(Map.of("result", "Software", "confidence", 0.87))
+                                    .createdAt(LocalDateTime.of(2026, 12, 6, 10, 0))
+                                    .completedAt(LocalDateTime.of(2026, 12, 14, 10, 0))
+                                    .build();
+
+        PredictionHistoryItemDTO expected1 = new PredictionHistoryItemDTO(id1,  "fake-news-detector", PredictionStatus.COMPLETED, Map.of("text", "notice 1"), Map.of("result", "FAKE", "confidence", 0.90), LocalDateTime.of(2026, 12, 11, 10, 0));
+        PredictionHistoryItemDTO expected2 = new PredictionHistoryItemDTO(id2,  "job-recommender", PredictionStatus.FAILED, Map.of("text", "notice 2"), Map.of("result", "Software", "confidence", 0.87), LocalDateTime.of(2026, 12, 6, 10, 0));
+
+        when(predictionRepository.findByUserIdOrderByCreatedAtDesc("user-1")).thenReturn(List.of(prediction1, prediction2));
+
+        List<PredictionHistoryItemDTO> response = predictionService.getHistory("user-1");
+
+        assertEquals(List.of(expected1, expected2), response);
+
+    }
+
+    
 }
