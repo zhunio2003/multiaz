@@ -1,6 +1,7 @@
 package com.multiaz.predictionorchestrator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -21,6 +22,7 @@ import com.multiaz.predictionorchestrator.client.ModelRegistryClient;
 import com.multiaz.predictionorchestrator.dto.PredictionDetailDTO;
 import com.multiaz.predictionorchestrator.dto.PredictionHistoryItemDTO;
 import com.multiaz.predictionorchestrator.enums.PredictionStatus;
+import com.multiaz.predictionorchestrator.exception.PredictionNotFoundException;
 import com.multiaz.predictionorchestrator.model.Prediction;
 import com.multiaz.predictionorchestrator.repository.PredictionRepository;
 import com.multiaz.predictionorchestrator.service.PredictionService;
@@ -127,6 +129,19 @@ class PredictionServiceTest {
         assertEquals(expected, response);
         verify(predictionRepository).findByIdAndUserId(id1, userId);
 
+    }
+
+    @Test
+    void shouldThrowNotFoundWhenPredictionDoesNotBelongsToUser() {
+
+        UUID id = UUID.randomUUID();
+        String userId = "user-id";
+
+        when(predictionRepository.findByIdAndUserId(id, userId)).thenReturn(Optional.empty());
+
+        assertThrows(PredictionNotFoundException.class, () ->
+            predictionService.getPredictionDetail(id, userId)
+        );
 
     }
 
