@@ -8,6 +8,7 @@ import static org.mockito.Mockito.when;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
@@ -17,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.reactive.function.client.WebClient;
 import com.multiaz.predictionorchestrator.client.ModelRegistryClient;
+import com.multiaz.predictionorchestrator.dto.PredictionDetailDTO;
 import com.multiaz.predictionorchestrator.dto.PredictionHistoryItemDTO;
 import com.multiaz.predictionorchestrator.enums.PredictionStatus;
 import com.multiaz.predictionorchestrator.model.Prediction;
@@ -84,6 +86,47 @@ class PredictionServiceTest {
         List<PredictionHistoryItemDTO> response = predictionService.getHistory("user-1");
 
         assertEquals(List.of(expected1, expected2), response);
+
+    }
+
+    @Test
+    void shouldReturnDetailWhenPredictionBelongsToUser() {
+
+        UUID id1 = UUID.randomUUID();
+        String userId = "user-id";
+
+        Prediction prediction = Prediction.builder()
+                                    .id(id1)
+                                    .modelId("model-1")
+                                    .modelName("fake-news-detector")
+                                    .userId(userId)
+                                    .status(PredictionStatus.COMPLETED)
+                                    .inputData(Map.of("text", "notice 1"))
+                                    .outputData(Map.of("result", "FAKE", "confidence", 0.90))
+                                    .createdAt(LocalDateTime.of(2026, 12, 11, 10, 0))
+                                    .completedAt(LocalDateTime.of(2026, 12, 12, 10, 0))
+                                    .build();
+
+        PredictionDetailDTO expected = new PredictionDetailDTO(
+                                    id1,
+                                    "model-1",
+                                    "fake-news-detector",
+                                    Map.of("text", "notice 1"),
+                                    Map.of("result", "FAKE", "confidence", 0.90),
+                                    PredictionStatus.COMPLETED,
+                                    LocalDateTime.of(2026, 12, 11, 10, 0),
+                                    LocalDateTime.of(2026, 12, 12, 10, 0)
+        );
+
+        when(predictionRepository.findByIdAndUserId(id1, userId)).thenReturn(Optional.of(prediction));
+
+
+        PredictionDetailDTO response = predictionService.getPredictionDetail(id1, userId);
+
+
+        assertEquals(expected, response);
+        verify(predictionRepository).findByIdAndUserId(id1, userId);
+
 
     }
 
