@@ -84,14 +84,15 @@ Opciones evaluadas en el Planning:
 | DT-009 | 3 h | 5h | — |
 | DT-008 | 1.5 h | 3 h | — |
 | DT-010 | 2.5 h | 7 h | — |
+| DT-011 (no planificado) | 3 h | — | — |
 | HU-03.1 | 14.5 h | — | — |
-| **Total** | **21.5 h** | **—** | **—** |
+| **Total** | **24.5 h** | **—** | **—** |
 
 ### 3.5 Trabajo no planificado
 
 | ID | Descripción | Justificación | Horas est. | Horas reales |
 |----|-------------|---------------|------------|--------------|
-| (DT-011) | API Gateway: tras validar el JWT, tomar `sub` como identidad, descartar el `X-User-Id` del cliente y reenviar el del token. Verificar con un token de A y un `X-User-Id` de B que el Orchestrator recibe el id de A. Confirmar en docker-compose que el Orchestrator no es accesible sin pasar por el Gateway. | Descubierto al diseñar T-HU031.2: sin esto los CA4 y CA5 de HU-03.1 no se pueden cumplir | 3 h | — |
+| DT-011 ✅ Done | API Gateway: tras validar el JWT, tomar `sub` como identidad, descartar el `X-User-Id` del cliente y reenviar el del token. Verificar con un token de A y un `X-User-Id` de B que el Orchestrator recibe el id de A. Confirmar en docker-compose que el Orchestrator no es accesible sin pasar por el Gateway. | Descubierto al diseñar T-HU031.2: sin esto los CA4 y CA5 de HU-03.1 no se pueden cumplir | 3 h | — |
 
 ---
 
@@ -228,9 +229,9 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 
 | ID Tarea | Descripción de la Tarea | Horas Est. | Horas reales | Estado |
 |----------|-------------------------|------------|--------------|--------|
-| T-HU031.1 | Orchestrator — capa de datos y servicio: agregar a `PredictionRepository` la consulta por `user_id` ordenada por `created_at` descendente, y el método correspondiente en `PredictionService`. Sin paginación en este sprint (decisión consciente, ver Notas). | 2 h | — | To Do |
-| T-HU031.2 | Orchestrator — endpoints: **primero verificar** cómo obtiene hoy el Orchestrator el `userId` en `POST /predictions` (header `X-User-Id` enviado por Flutter) y definir la fuente confiable para lectura (claim `sub` del JWT validado). Implementar `GET /predictions` (lista del usuario autenticado) y `GET /predictions/{id}` (detalle con verificación de pertenencia; ajeno → 404). Crear DTOs de respuesta específicos (no exponer la entidad JPA). La ruta `/predictions/**` ya existe en el API Gateway. | 3 h | — | To Do |
-| T-HU031.3 | Orchestrator — pruebas: lista ordenada de más reciente a más antigua; lista vacía; detalle propio retorna 200; detalle de otro usuario retorna 404; sin token retorna 401. | 2 h | — | To Do |
+| T-HU031.1 | Orchestrator — capa de datos y servicio: agregar a `PredictionRepository` la consulta por `user_id` ordenada por `created_at` descendente, y el método correspondiente en `PredictionService`. Sin paginación en este sprint (decisión consciente, ver Notas). | 2 h | — | Done |
+| T-HU031.2 | Orchestrator — endpoints: **primero verificar** cómo obtiene hoy el Orchestrator el `userId` en `POST /predictions` (header `X-User-Id` enviado por Flutter) y definir la fuente confiable para lectura (claim `sub` del JWT validado). Implementar `GET /predictions` (lista del usuario autenticado) y `GET /predictions/{id}` (detalle con verificación de pertenencia; ajeno → 404). Crear DTOs de respuesta específicos (no exponer la entidad JPA). La ruta `/predictions/**` ya existe en el API Gateway. | 3 h | — | Done |
+| T-HU031.3 | Orchestrator — pruebas: lista ordenada de más reciente a más antigua; lista vacía; detalle propio retorna 200; detalle de otro usuario retorna 404; sin token retorna 401. | 2 h | — | In Progress |
 | T-HU031.4 | Flutter — modelo y servicio: crear el modelo de ítem de historial y de detalle (`fromJson` coherente con los DTOs) y un servicio de historial que consuma `GET /predictions` y `GET /predictions/{id}` vía `ApiClient`. La identidad viaja en el token, no en headers propios. | 1.5 h | — | To Do |
 | T-HU031.5 | Flutter — `HistoryScreen`: lista de predicciones con modelo, resultado y fecha; estado de carga; estado vacío con mensaje; manejo de error de red. Registrar la ruta en `AppRouter` y agregar el acceso desde `HomeScreen`. Seguir el patrón de `ModelCatalogScreen`. | 3 h | — | To Do |
 | T-HU031.6 | Flutter — pantalla de detalle: al tocar un ítem del historial, navegar a la vista de detalle con datos ingresados, resultado, confianza y fecha/hora completos (CA3). | 2 h | — | To Do |
