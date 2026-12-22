@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/license-MIT-blue" alt="License"/>
     <br/><br/>
     <img src="https://img.shields.io/badge/Java-21-F80000?logo=openjdk&logoColor=white" alt="Java"/>
-    <img src="https://img.shields.io/badge/Spring%20Boot-4.0.4-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot"/>
+    <img src="https://img.shields.io/badge/Spring%20Boot-4.0.8-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot"/>
     <img src="https://img.shields.io/badge/Spring%20Cloud-Gateway%20%7C%20Eureka%20%7C%20Config-6DB33F?logo=spring&logoColor=white" alt="Spring Cloud"/>
     <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python"/>
     <img src="https://img.shields.io/badge/FastAPI-ML%20services-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
@@ -51,7 +51,7 @@ MultIAZ is that common layer:
 - **Models as plugins.** A new model is registered in the *Model Registry* and the orchestrator routes to it with no code changes.
 - **Controlled lifecycle.** A model can be active or inactive, and the orchestrator rejects requests to inactive models.
 - **Traceability.** Every prediction is stored with its input, output, status and timings.
-- **Centralized security.** JWT authentication is validated at the gateway, not in every service.
+- **Centralized security.** JWT authentication is validated at the gateway, not in every service. The gateway takes the user's identity from the token (`sub`) and drops any `X-User-Id` sent by the client, so each user can only access their own predictions.
 - **Centralized configuration.** Each service reads its per-environment configuration (dev, staging, prod) from the Config Service.
 
 The value of the project lies in **the platform that operates the models**, not in any particular model: any service that follows the common contract (`GET /health` and `POST /predict`, responding with `{ result, confidence }`) can be plugged in.
@@ -102,12 +102,12 @@ The project is under active development. This table separates what already works
 | Auth Service (sign-up, login, JWT, Flyway, tests) | ✅ Implemented |
 | Service Discovery (Eureka) and Config Service | ✅ Implemented |
 | Model Registry | ✅ Implemented |
-| Prediction Orchestrator | 🟡 Being integrated with the AI services |
-| Lightweight NLP AI services (FastAPI + scikit-learn, common contract) | 🟡 Contract defined, being integrated with the orchestrator |
+| Prediction Orchestrator | 🟡 Real-time prediction and history (`GET /predictions`, `GET /predictions/{id}`) implemented; tests in progress |
+| Lightweight NLP AI services (FastAPI + scikit-learn, common contract) | 🟡 Fake News Detector verified end to end; remaining models pending |
 | Docker Compose (services, databases, RabbitMQ, MinIO, backups) | ✅ Implemented |
 | CI with GitHub Actions (backend and frontend) | ✅ Implemented |
 | Admin Web App (React + TypeScript) | 🟡 Login done, dashboard in progress |
-| Mobile app (Flutter) | 🟡 Login, sign-up and home |
+| Mobile app (Flutter) | 🟡 Login, sign-up, password recovery, model catalog and prediction; history in development |
 | Dataset Management, Prediction Storage, Scheduler, Notification, Logging & Monitoring | ⚪ Base structure created |
 | Training Service | ⚪ Planned |
 | Observability with ELK, Kubernetes | ⚪ Planned |
