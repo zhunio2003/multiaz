@@ -8,7 +8,7 @@
     <img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia"/>
     <br/><br/>
     <img src="https://img.shields.io/badge/Java-21-F80000?logo=openjdk&logoColor=white" alt="Java"/>
-    <img src="https://img.shields.io/badge/Spring%20Boot-4.0.4-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot"/>
+    <img src="https://img.shields.io/badge/Spring%20Boot-4.0.8-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot"/>
     <img src="https://img.shields.io/badge/Spring%20Cloud-Gateway%20%7C%20Eureka%20%7C%20Config-6DB33F?logo=spring&logoColor=white" alt="Spring Cloud"/>
     <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python"/>
     <img src="https://img.shields.io/badge/FastAPI-ML%20services-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
@@ -51,7 +51,7 @@ MultIAZ es esa capa común:
 - **Modelos como plugins.** Un modelo nuevo se registra en el *Model Registry* y el orquestador lo enruta sin cambios en el código.
 - **Ciclo de vida controlado.** Un modelo puede estar activo o inactivo, y el orquestador rechaza las peticiones a modelos inactivos.
 - **Trazabilidad.** Cada predicción queda guardada con su entrada, su salida, su estado y sus tiempos.
-- **Seguridad centralizada.** La autenticación con JWT se valida en el gateway, no en cada servicio.
+- **Seguridad centralizada.** La autenticación con JWT se valida en el gateway, no en cada servicio. El gateway toma la identidad del usuario del token (`sub`) y descarta cualquier `X-User-Id` que envíe el cliente, así que cada usuario solo accede a sus propias predicciones.
 - **Configuración centralizada.** Cada servicio lee su configuración por entorno (dev, staging, prod) desde el Config Service.
 
 El valor del proyecto está en **la plataforma que opera los modelos**, no en un modelo en particular: cualquier servicio que cumpla el contrato común (`GET /health` y `POST /predict`, con respuesta `{ result, confidence }`) se puede conectar.
@@ -102,12 +102,12 @@ El proyecto está en desarrollo activo. Esta tabla separa lo que ya funciona de 
 | Auth Service (registro, login, JWT, Flyway, tests) | ✅ Implementado |
 | Service Discovery (Eureka) y Config Service | ✅ Implementados |
 | Model Registry | ✅ Implementado |
-| Prediction Orchestrator | 🟡 En integración con los servicios de IA |
-| Servicios de IA de NLP ligeros (FastAPI + scikit-learn, contrato común) | 🟡 Contrato definido, en integración con el orquestador |
+| Prediction Orchestrator | 🟡 Predicción en tiempo real e historial (`GET /predictions`, `GET /predictions/{id}`) implementados; pruebas en curso |
+| Servicios de IA de NLP ligeros (FastAPI + scikit-learn, contrato común) | 🟡 Fake News Detector verificado de punta a punta; el resto de modelos pendiente |
 | Docker Compose (servicios, bases de datos, RabbitMQ, MinIO, backups) | ✅ Implementado |
 | CI con GitHub Actions (backend y frontend) | ✅ Implementado |
 | Admin Web App (React + TypeScript) | 🟡 Login listo, dashboard en desarrollo |
-| App móvil (Flutter) | 🟡 Login, registro e inicio |
+| App móvil (Flutter) | 🟡 Login, registro, recuperación de contraseña, catálogo de modelos y predicción; historial en desarrollo |
 | Dataset Management, Prediction Storage, Scheduler, Notification, Logging & Monitoring | ⚪ Estructura base creada |
 | Training Service | ⚪ Planeado |
 | Observabilidad con ELK, Kubernetes | ⚪ Planeado |
