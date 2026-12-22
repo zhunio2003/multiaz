@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Prediction history endpoints in Prediction Orchestrator: `GET /predictions` and `GET /predictions/{id}` (owner-scoped, foreign predictions return 404)
+- Unit tests for prediction history (PredictionService, PredictionController)
+- Flutter API base URL configurable per environment via `--dart-define=API_GATEWAY_URL`
+- DT-010 and DT-011 technical debt records
+
+### Changed
+- Request/response DTOs in auth-service and prediction-orchestrator converted to Java records
+
+### Fixed
+- API Gateway decodes `jwt.secret` from Base64 like auth-service, so valid tokens are no longer rejected with 401 (DT-010)
+- API Gateway overwrites `X-User-Id` with the JWT subject and rejects tokens without subject (DT-011)
+- Prediction Orchestrator port no longer published on the host (DT-011)
+- jjwt artifacts aligned to 0.12.7
+
 ## [0.6.0] - 2026-09-26
 
 ### Added
