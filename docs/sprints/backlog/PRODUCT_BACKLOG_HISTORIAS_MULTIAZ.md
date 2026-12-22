@@ -2,8 +2,8 @@
 
 **Proyecto:** MultIAZ — Plataforma de Predicción Especializada  
 **Metodología:** Scrum  
-**Versión del documento:** 1.2  
-**Fecha:** 21 de Abril del 2026  
+**Versión del documento:** 1.3  
+**Fecha:** 21 de Diciembre del 2026  
 **Autor:** Miguel Angel Zhunio Remache
 
 ---
@@ -701,4 +701,14 @@ Este documento contiene las **Historias de Usuario** y **Technical Stories** del
 
 ---
 
-*MultIAZ — Product Backlog v1.2 | Abril 2026*
+## 7. Registro de Enmiendas
+
+Cambios a criterios de aceptación ya comprometidos. Un criterio enmendado no se borra: se registra aquí con su motivo y su referencia.
+
+| Fecha | Historia | Criterio original | Criterio enmendado | Motivo | Referencia |
+|-------|----------|-------------------|--------------------|--------|------------|
+| 21/12/2026 | TS-FN.1 — Fake News AI Service (Sprint 6) | CA1: «El servicio levanta en Docker Compose y se registra como `fake-news-detector` en Eureka.» | CA1: «El servicio levanta en Docker Compose y el Prediction Orchestrator lo invoca por el `endpointUrl` registrado en el Model Registry. No se registra en Eureka.» | Registrar los servicios Python en Eureka no aporta descubrimiento adicional (el `endpointUrl` del Model Registry ya es el contrato model-agnostic) y exige una dependencia de terceros (`py-eureka-client`) o un cliente HTTP propio, lo que amplía la superficie de la cadena de suministro (criterio coherente con ADR-004). | DT-008 (Sprint 7), ADR-008 (pendiente de redacción) |
+
+---
+
+*MultIAZ — Product Backlog v1.3 | Diciembre 2026*
