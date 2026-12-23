@@ -107,10 +107,12 @@ El proyecto está en desarrollo activo. Esta tabla separa lo que ya funciona de 
 | Docker Compose (servicios, bases de datos, RabbitMQ, MinIO, backups) | ✅ Implementado |
 | CI con GitHub Actions (backend y frontend) | ✅ Implementado |
 | Admin Web App (React + TypeScript) | 🟡 Login listo, dashboard en desarrollo |
-| App móvil (Flutter) | 🟡 Login, registro e inicio |
+| App móvil (Flutter) | 🟡 Login, registro, recuperación de contraseña, catálogo de modelos y predicción; historial en desarrollo |
 | Dataset Management, Prediction Storage, Scheduler, Notification, Logging & Monitoring | ⚪ Estructura base creada |
 | Training Service | ⚪ Planeado |
 | Observabilidad con ELK, Kubernetes | ⚪ Planeado |
+
+> **Actualizado: 2026-12-22.** La tabla describe la rama `main`. El historial de predicciones (HU-03.1) y el refuerzo de la identidad del usuario en el gateway (DT-011) están en la rama `feat/HU-031-prediction-history`, pendientes de integrar.
 
 ---
 
