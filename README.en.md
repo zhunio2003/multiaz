@@ -107,10 +107,12 @@ The project is under active development. This table separates what already works
 | Docker Compose (services, databases, RabbitMQ, MinIO, backups) | ✅ Implemented |
 | CI with GitHub Actions (backend and frontend) | ✅ Implemented |
 | Admin Web App (React + TypeScript) | 🟡 Login done, dashboard in progress |
-| Mobile app (Flutter) | 🟡 Login, sign-up and home |
+| Mobile app (Flutter) | 🟡 Login, sign-up, password recovery, model catalog and prediction; history in development |
 | Dataset Management, Prediction Storage, Scheduler, Notification, Logging & Monitoring | ⚪ Base structure created |
 | Training Service | ⚪ Planned |
 | Observability with ELK, Kubernetes | ⚪ Planned |
+
+> **Updated: 2026-12-22.** The table describes the `main` branch. Prediction history (HU-03.1) and the hardening of user identity in the gateway (DT-011) live in the `feat/HU-031-prediction-history` branch, pending merge.
 
 ---
 
