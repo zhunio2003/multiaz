@@ -92,7 +92,7 @@ Opciones evaluadas en el Planning:
 
 | ID | Descripción | Justificación | Horas est. | Horas reales |
 |----|-------------|---------------|------------|--------------|
-| DT-011 ✅ Done | API Gateway: tras validar el JWT, tomar `sub` como identidad, descartar el `X-User-Id` del cliente y reenviar el del token. Verificar con un token de A y un `X-User-Id` de B que el Orchestrator recibe el id de A. Confirmar en docker-compose que el Orchestrator no es accesible sin pasar por el Gateway. | Descubierto al diseñar T-HU031.2: sin esto los CA4 y CA5 de HU-03.1 no se pueden cumplir | 3 h | — |
+| DT-011 ✅ Done ([detalle](../../dt/DT-011-USER-IDENTITY-FROM-CLIENT-CONTROLLED-HEADER.md)) | API Gateway: tras validar el JWT, tomar `sub` como identidad, descartar el `X-User-Id` del cliente y reenviar el del token. Verificar con un token de A y un `X-User-Id` de B que el Orchestrator recibe el id de A. Confirmar en docker-compose que el Orchestrator no es accesible sin pasar por el Gateway. | Descubierto al diseñar T-HU031.2: sin esto los CA4 y CA5 de HU-03.1 no se pueden cumplir | 3 h | — |
 
 ---
 
@@ -276,7 +276,7 @@ Verificado el 08/10/2026, antes de iniciar el sprint:
 
 - **Corrección del Product Backlog:** el Sprint Review y la Retrospectiva del Sprint 6 etiquetaron HU-02.3 como «Historial de Predicciones». En el Product Backlog, HU-02.3 es **«Detalle de la Predicción»** (EP-02) y el historial es **HU-03.1** (EP-03). El Product Backlog es la fuente de verdad. HU-02.3 permanece pendiente: exige «factores considerados», y el modelo fake-news hoy solo retorna `result` y `confidence`, por lo que requerirá cambios en el servicio Python.
 - **Arquitectura frente a implementación:** el diseño de arquitectura delega la persistencia de predicciones en el Prediction Storage Service; hoy el Orchestrator persiste directamente en su tabla `predictions` (PostgreSQL). HU-03.1 se implementa sobre el Orchestrator. La relación con el Prediction Storage Service queda como decisión de arquitectura futura, candidata a ADR.
-- **Riesgo de seguridad existente (fuera del alcance de este sprint):** `POST /predictions` recibe el usuario en el header `X-User-Id`, valor controlado por el cliente. HU-03.1 no repite ese patrón en lectura (CA4), pero la escritura queda pendiente de revisión. Se evalúa en el Sprint Review 7 si se registra como deuda técnica.
+- **Riesgo de seguridad existente (fuera del alcance de este sprint):** `POST /predictions` recibe el usuario en el header `X-User-Id`, valor controlado por el cliente. HU-03.1 no repite ese patrón en lectura (CA4), pero la escritura queda pendiente de revisión. Se evalúa en el Sprint Review 7 si se registra como deuda técnica. **Actualización:** resuelto por DT-011 (sección 3.5): el API Gateway sobrescribe `X-User-Id` con el `sub` del JWT, por lo que la escritura tampoco confía en el valor del cliente.
 - **Fuera de alcance:** filtros y búsqueda (HU-03.2), paginación del historial (se acepta el riesgo de listas largas mientras el volumen de datos sea de desarrollo), HU-02.3 y la vista de historial en admin-web-app.
 - **Deuda de entorno identificada (no comprometida):** el SDK de Android reside en `/usr/lib/android-sdk` (ruta de paquete del sistema; convención: SDK dentro del home del usuario); `cmdline-tools` sin enlace `latest`; AVD con 1536M de RAM; `/home` al 91 % de uso. No se actualiza Flutter durante el sprint.
 - **Velocidad de referencia:** 10–15 SP según el Sprint Review 6. Este sprint compromete 10 SP / 19 h, con un tope de 25 h.
