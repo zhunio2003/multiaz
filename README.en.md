@@ -206,6 +206,7 @@ The linked documents are written in Spanish.
 | [Technology Stack](docs/product/TECHNOLOGY_STACK_MULTIAZ.md) | The technology chosen for each component |
 | [Definition of Done](docs/product/DEFINITION_OF_DONE_MULTIAZ.md) | Criteria for considering a story done |
 | [ADRs](docs/adr/) | Architecture decision records |
+| [Technical debt](docs/dt/) | Technical debt records: problem, cause, fix and verification |
 | [Sprints](docs/sprints/) | Scrum artifacts |
 
 ---
