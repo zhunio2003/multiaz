@@ -204,6 +204,7 @@ docker compose -f docker/docker-compose.yml ps
 | [Technology Stack](docs/product/TECHNOLOGY_STACK_MULTIAZ.md) | Tecnología elegida para cada componente |
 | [Definition of Done](docs/product/DEFINITION_OF_DONE_MULTIAZ.md) | Criterios para dar una historia por terminada |
 | [ADRs](docs/adr/) | Registro de decisiones de arquitectura |
+| [Deuda técnica](docs/dt/) | Registros de deuda técnica: problema, causa, solución y verificación |
 | [Sprints](docs/sprints/) | Artefactos de Scrum |
 
 ---
