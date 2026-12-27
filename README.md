@@ -75,8 +75,8 @@ sequenceDiagram
     participant DB as PostgreSQL
 
     C->>G: POST /predictions (JWT)
-    G->>G: Valida el token
-    G->>O: Reenvía la petición
+    G->>G: Valida el token y toma el usuario del claim sub
+    G->>O: Reenvía la petición con X-User-Id del token (descarta el del cliente)
     O->>R: ¿Existe el modelo? ¿Está activo?
     R-->>O: Metadatos + endpoint del modelo
     O->>DB: Guarda la predicción (PENDING)
