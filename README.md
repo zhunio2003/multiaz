@@ -185,7 +185,8 @@ docker compose -f docker/docker-compose.yml ps
 
 ## Roadmap
 
-1. **Flujo de predicción de punta a punta:** cliente → gateway → orquestador → modelo → resultado guardado.
+1. ✅ **Flujo de predicción de punta a punta:** cliente → gateway → orquestador → modelo → resultado guardado. Verificado con el Fake News Detector desde la app móvil (DT-009).
+   - 🟡 **Historial de predicciones** (HU-03.1): endpoints listos, pantallas de Flutter en desarrollo.
 2. **Panel de administración conectado al backend:** dashboard con datos reales, gestión de modelos y usuarios.
 3. **Operación de modelos:** activar y desactivar, versiones, métricas de latencia y errores por modelo.
 4. **Datasets y reentrenamiento:** carga y versionado de datasets, entrenamiento y comparación de métricas.
