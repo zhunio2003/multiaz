@@ -185,7 +185,8 @@ docker compose -f docker/docker-compose.yml ps
 
 ## Roadmap
 
-1. **End-to-end prediction flow:** client → gateway → orchestrator → model → stored result.
+1. ✅ **End-to-end prediction flow:** client → gateway → orchestrator → model → stored result. Verified with the Fake News Detector from the mobile app (DT-009).
+   - 🟡 **Prediction history** (HU-03.1): endpoints ready, Flutter screens in development.
 2. **Admin panel connected to the backend:** dashboard with real data, model and user management.
 3. **Model operations:** enable and disable, versions, latency and error metrics per model.
 4. **Datasets and retraining:** dataset upload and versioning, training and metric comparison.
