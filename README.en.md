@@ -37,6 +37,7 @@
 - [Running locally](#running-locally)
 - [Roadmap](#roadmap)
 - [Documentation](#documentation)
+- [Screenshots](#screenshots)
 - [Author](#author)
 
 ---

@@ -37,6 +37,7 @@
 - [Ejecutar en local](#ejecutar-en-local)
 - [Roadmap](#roadmap)
 - [Documentación](#documentación)
+- [Capturas](#capturas)
 - [Autor](#autor)
 
 ---
