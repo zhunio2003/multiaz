@@ -123,17 +123,17 @@ Cada decisión importante está documentada como ADR en [`docs/adr/`](docs/adr/)
 
 | ADR | Decisión |
 |---|---|
-| 001 | Refinamiento progresivo de la arquitectura |
-| 002 | Docker en desarrollo, Kubernetes diferido a producción |
-| 003 | Vitest en lugar de Jest |
-| 004 | Versión fija de axios ante ataques a la cadena de suministro |
-| 005 | Flyway como estándar de migraciones |
-| 006 | pnpm en lugar de npm por seguridad de dependencias |
-| 007 | React Router para la navegación del panel |
+| [001](docs/adr/ADR-001-REFINAMIENTO-PROGRESIVO-TS-15.1-TS-15.2.md) | Refinamiento progresivo de la arquitectura |
+| [002](docs/adr/ADR-002-DIFERIMINETO-DOCKER-DEV-KUBERNETES.PRODUCTION-TS-15.1-TS-15.2.md) | Docker en desarrollo, Kubernetes diferido a producción |
+| [003](docs/adr/ADR-003-MIGRACION-JEST-WITH-VITEST-TS-17.4.md) | Vitest en lugar de Jest |
+| [004](docs/adr/ADR-004-AXIS-VERSION-PINNING-ANTE-SUPPLY-CHAIN-ATTACK-TS-17.5.md) | Versión fija de axios ante ataques a la cadena de suministro |
+| [005](docs/adr/ADR-005-FLYWAY-DATABASE-MIGRATION-STANDARD.md) | Flyway como estándar de migraciones |
+| [006](docs/adr/ADR-006-MIGRATE-NPM-TO-PNPM-SUPPLY-CHAIN-SECURITY.md) | pnpm en lugar de npm por seguridad de dependencias |
+| [007](docs/adr/ADR-007-REACT-ROUTER-NAVEGATION-ADMIN--WEB.md) | React Router para la navegación del panel |
 
 ### ¿Por qué microservicios?
 
-Con pocos modelos, un monolito sería más simple. Elegí microservicios porque el objetivo es que **cada modelo se despliegue, escale y falle por separado**: un modelo de Python que se cae o tarda no debe tumbar la autenticación ni a los demás modelos. El costo es real: más infraestructura, más latencia entre servicios y depuración distribuida. Por eso Kubernetes y ELK están diferidos hasta que el flujo principal esté completo ([ADR-002](docs/adr/)).
+Con pocos modelos, un monolito sería más simple. Elegí microservicios porque el objetivo es que **cada modelo se despliegue, escale y falle por separado**: un modelo de Python que se cae o tarda no debe tumbar la autenticación ni a los demás modelos. El costo es real: más infraestructura, más latencia entre servicios y depuración distribuida. Por eso Kubernetes y ELK están diferidos hasta que el flujo principal esté completo ([ADR-002](docs/adr/ADR-002-DIFERIMINETO-DOCKER-DEV-KUBERNETES.PRODUCTION-TS-15.1-TS-15.2.md)).
 
 ---
 

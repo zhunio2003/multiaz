@@ -123,17 +123,17 @@ Every important decision is documented as an ADR in [`docs/adr/`](docs/adr/), wi
 
 | ADR | Decision |
 |---|---|
-| 001 | Progressive refinement of the architecture |
-| 002 | Docker in development, Kubernetes deferred to production |
-| 003 | Vitest instead of Jest |
-| 004 | Pinned axios version against supply-chain attacks |
-| 005 | Flyway as the migration standard |
-| 006 | pnpm instead of npm for dependency security |
-| 007 | React Router for the panel's navigation |
+| [001](docs/adr/ADR-001-REFINAMIENTO-PROGRESIVO-TS-15.1-TS-15.2.md) | Progressive refinement of the architecture |
+| [002](docs/adr/ADR-002-DIFERIMINETO-DOCKER-DEV-KUBERNETES.PRODUCTION-TS-15.1-TS-15.2.md) | Docker in development, Kubernetes deferred to production |
+| [003](docs/adr/ADR-003-MIGRACION-JEST-WITH-VITEST-TS-17.4.md) | Vitest instead of Jest |
+| [004](docs/adr/ADR-004-AXIS-VERSION-PINNING-ANTE-SUPPLY-CHAIN-ATTACK-TS-17.5.md) | Pinned axios version against supply-chain attacks |
+| [005](docs/adr/ADR-005-FLYWAY-DATABASE-MIGRATION-STANDARD.md) | Flyway as the migration standard |
+| [006](docs/adr/ADR-006-MIGRATE-NPM-TO-PNPM-SUPPLY-CHAIN-SECURITY.md) | pnpm instead of npm for dependency security |
+| [007](docs/adr/ADR-007-REACT-ROUTER-NAVEGATION-ADMIN--WEB.md) | React Router for the panel's navigation |
 
 ### Why microservices?
 
-With only a few models, a monolith would be simpler. I chose microservices because the goal is for **each model to be deployed, scaled and to fail on its own**: a Python model that crashes or slows down must not take down authentication or the other models. The cost is real: more infrastructure, more latency between services and distributed debugging. That is why Kubernetes and ELK are deferred until the main flow is complete ([ADR-002](docs/adr/)).
+With only a few models, a monolith would be simpler. I chose microservices because the goal is for **each model to be deployed, scaled and to fail on its own**: a Python model that crashes or slows down must not take down authentication or the other models. The cost is real: more infrastructure, more latency between services and distributed debugging. That is why Kubernetes and ELK are deferred until the main flow is complete ([ADR-002](docs/adr/ADR-002-DIFERIMINETO-DOCKER-DEV-KUBERNETES.PRODUCTION-TS-15.1-TS-15.2.md)).
 
 ---
 
