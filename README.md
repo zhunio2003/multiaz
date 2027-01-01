@@ -144,8 +144,7 @@ multiaz/
 ├── backend/
 │   ├── core/              # Microservicios Java / Spring Boot
 │   ├── ia-services/       # Un servicio FastAPI por modelo
-│   ├── infrastructure/    # Eureka, Config Service, backups
-│   └── training-service/
+│   └── infrastructure/    # Eureka, Config Service, backups
 ├── frontend/
 │   ├── admin-web-app/     # Panel de administración (React + TS)
 │   └── mobile-app/        # App para usuarios finales (Flutter)
